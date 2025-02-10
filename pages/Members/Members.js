@@ -11,10 +11,10 @@ function Members() {
       try {
         const response = await fetch("/api/members");
         const data = await response.json();
-        setMembers(Array.isArray(data) ? data : []); // Ensure it's always an array
+        setMembers(Array.isArray(data) ? data : []); 
       } catch (error) {
         console.error("Error fetching members:", error);
-        setMembers([]); // Prevent undefined issues
+        setMembers([]);
       } finally {
         setLoading(false);
       }
@@ -30,13 +30,13 @@ function Members() {
     Member: [],
   };
 
-  console.log("Fetched Members:", members); // Debugging step
+  console.log("Fetched Members:", members); 
 
   members.forEach((member) => {
     if (categorizedMembers[member.role]) {
       categorizedMembers[member.role].push(member);
     } else {
-      categorizedMembers["Member"].push(member); // Fixed key from "Members" to "Member"
+      categorizedMembers["Member"].push(member); 
     }
   });
 
