@@ -1,0 +1,55 @@
+.memberCard {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  text-align: center;
+  width: 250px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.memberCard:hover {
+  transform: scale(1.05);
+}
+
+.memberCardImg {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.memberCardContent {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+}
+
+.memberCardName {
+  font-size: 18px;
+  font-weight: bold;
+  color: #555;
+}
+
+.memberCardPosition {
+  font-size: 20px;
+  font-weight: bold;
+  color: #222;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.icon {
+  font-size: 1.8rem;
+  color: #333;
+  transition: color 0.3s ease-in-out;
+}
+
+.icon:hover {
+  color: #007bff;
+}
