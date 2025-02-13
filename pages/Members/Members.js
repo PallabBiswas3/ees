@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import MemberCards from "./MemberCards";
+import MemberCards from "../../components/MemberCards/MemberCards.js";
 import "../../styles/Members/Members.css";
 
 function Members() {

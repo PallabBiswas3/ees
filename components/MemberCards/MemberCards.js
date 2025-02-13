@@ -1,5 +1,5 @@
 import React from "react";
-import { FaSquareXTwitter, FaInstagramSquare, FaLinkedin } from "react-icons/fa6";
+import { FaSquareXTwitter, FaInstagram, FaLinkedin } from "react-icons/fa6";
 import "../../styles/Members/MemberCards.css";
 
 function MemberCards({ member }) {
@@ -19,7 +19,7 @@ function MemberCards({ member }) {
           )}
           {member.instagram?.trim() && (
             <a href={member.instagram} target="_blank" rel="noopener noreferrer" className="icon">
-              <FaInstagramSquare />
+              <FaInstagram/>
             </a>
           )}
           {member.linkedin?.trim() && (
