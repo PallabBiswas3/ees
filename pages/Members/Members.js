@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import MemberCards from "./MemberCards";
-import "./Members.css";
+import "../../styles/Members/Members.css";
 
 function Members() {
   const [members, setMembers] = useState([]);

@@ -3,7 +3,7 @@ import React from "react";
 import { FaSquareXTwitter } from "react-icons/fa6";
 import { FaInstagramSquare } from "react-icons/fa";
 import { FaLinkedin } from "react-icons/fa6";
-import "./MemberCards.css"; // Importing the CSS file
+import "../../styles/Members/MemberCards.css"; // Importing the CSS file
 
 function MemberCards({ member }) {
   return (
