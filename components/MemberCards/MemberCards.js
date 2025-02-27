@@ -7,10 +7,29 @@ function MemberCards({ member }) {
 
   return (
     <div className="memberCard">
-      <img src={member.image || placeholderImage} className="memberCardImg" alt={member.name || "Unknown"} />
+      <div className="memberImageWrapper">
+        <img 
+          src={member.image || placeholderImage} 
+          className="memberCardImg" 
+          alt={member.name || "Unknown"} 
+        />
+      </div>
       <div className="memberCardContent">
-        <p className="memberCardName">{member.role}</p>
-        <p className="memberCardPosition">{member.name}</p>
+        <p className="memberCardName">{member.name}</p>
+        <p className="memberCardPosition">{member.role}</p>
+
+        {/* Team Badges (Moved Outside Social Icons) */}
+        {member.team?.length > 0 && (
+          <div className="teamNames">
+            {member.team.map((teamName, index) => (
+              <span key={index} className="teamBadge">
+                {teamName}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* Social Icons */}
         <div className="socialIcons">
           {member.twitter?.trim() && (
             <a href={member.twitter} target="_blank" rel="noopener noreferrer" className="icon">
@@ -19,7 +38,7 @@ function MemberCards({ member }) {
           )}
           {member.instagram?.trim() && (
             <a href={member.instagram} target="_blank" rel="noopener noreferrer" className="icon">
-              <FaInstagram/>
+              <FaInstagram />
             </a>
           )}
           {member.linkedin?.trim() && (
