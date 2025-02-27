@@ -4,7 +4,9 @@
   flex-direction: column;
   align-items: center;
   padding: 20px;
-  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+
+
 }
 
 /* Section Styling */
@@ -18,7 +20,7 @@
 .heads h1 {
   font-size: 28px;
   font-weight: bold;
-  color: #333;
+  color: #dbd8d8;
   margin-bottom: 20px;
   text-transform: uppercase;
   border-bottom: 2px solid #007bff;
@@ -36,77 +38,6 @@
 }
 
 /* Member Card Styling */
-.memberCard {
-  background: #fff;
-  border-radius: 10px;
-  background: #f0f2f5;
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-  padding: 15px;
-  text-align: center;
-  width: 220px;
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-}
-
-.memberCard:hover {
-  transform: scale(1.05);
-  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
-}
-
-/* Image Wrapper for Hover Effect */
-.memberImageWrapper {
-  position: relative;
-  width: 130px;
-  height: 130px;
-  margin: 0 auto 20px;
-}
-
-.memberCardImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  transition: transform 0.3s ease-in-out;
-}
-
-.memberCard:hover .memberCardImg {
-  transform: scale(1.1);
-}
-
-/* Name and Position */
-.memberCardContent {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.memberCardName {
-  font-size: 18px;
-  font-weight: bold;
-  color: #222;
-}
-
-.memberCardPosition {
-  font-size: 16px;
-  font-weight: normal;
-  color: #555;
-}
-
-/* Social Media Icons */
-.socialIcons {
-  display: flex;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.icon {
-  font-size: 1.6rem;
-  color: #333;
-  transition: color 0.3s ease-in-out;
-}
-
-.icon:hover {
-  color: #007bff;
-}
 
 /* Responsive Design */
 @media (max-width: 768px) {
