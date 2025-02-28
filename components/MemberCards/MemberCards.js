@@ -1,5 +1,7 @@
 import React from "react";
-import { FaSquareXTwitter, FaInstagram, FaLinkedin } from "react-icons/fa6";
+import { FaSquareXTwitter, FaInstagram, FaLinkedin, FaLaptopCode } from "react-icons/fa6";
+import { MdManageAccounts, MdDesignServices } from "react-icons/md";
+
 import "../../styles/Members/MemberCards.css";
 
 function MemberCards({ member }) {
@@ -18,14 +20,36 @@ function MemberCards({ member }) {
         <p className="memberCardName">{member.name}</p>
         <p className="memberCardPosition">{member.role}</p>
 
-        {/* Team Badges (Moved Outside Social Icons) */}
+        {/* Team Badges (Explicit If-Else for Team Names) */}
         {member.team?.length > 0 && (
           <div className="teamNames">
-            {member.team.map((teamName, index) => (
-              <span key={index} className="teamBadge">
-                {teamName}
-              </span>
-            ))}
+            {member.team.map((teamName, index) => {
+              if (teamName.toLowerCase() === "web") {
+                return (
+                  <span key={index} className="teamBadge">
+                    <FaLaptopCode />
+                  </span>
+                );
+              } else if (teamName.toLowerCase() === "design") {
+                return (
+                  <span key={index} className="teamBadge">
+                    <MdDesignServices />
+                  </span>
+                );
+              } else if (teamName.toLowerCase() === "core") {
+                return (
+                  <span key={index} className="teamBadge">
+                    <MdManageAccounts />
+                  </span>
+                );
+              } else {
+                return (
+                  <span key={index} className="teamBadge">
+                    {teamName} {/* Show text if no icon is found */}
+                  </span>
+                );
+              }
+            })}
           </div>
         )}
 
