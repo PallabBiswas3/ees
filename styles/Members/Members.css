@@ -40,7 +40,7 @@
 /* Member Card Styling */
 
 /* Responsive Design */
-@media (max-width: 768px) {
+@media (max-width: 300px) {
   .heads > div {
     flex-direction: column;
     align-items: center;
