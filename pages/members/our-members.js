@@ -1,43 +1,23 @@
 import React, { useEffect, useState } from "react";
 import MemberCards from "../../components/member-cards/member-cards.js";
 import style from "../../styles/Members/members.module.css";
-function Members() {
+import { fetchMembersData, categorizeMembers } from "../../components/utils/fetch-members-data"; // Import utilities
+
+export default function Members (){
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchMembers = async () => {
-      try {
-        const response = await fetch("/api/members");
-        const data = await response.json();
-        setMembers(Array.isArray(data) ? data : []); 
-      } catch (error) {
-        console.error("Error fetching members:", error);
-        setMembers([]);
-      } finally {
-        setLoading(false);
-      }
+    const loadMembers = async () => {
+      const fetchedMembers = await fetchMembersData();
+      setMembers(fetchedMembers);
+      setLoading(false);
     };
 
-    fetchMembers();
+    loadMembers();
   }, []);
 
-  const categorizedMembers = {
-    Professor: [],
-    "General Secretary": [],
-    Head: [],
-    Member: [],
-  };
-
-  console.log("Fetched Members:", members); 
-
-  members.forEach((member) => {
-    if (categorizedMembers[member.role]) {
-      categorizedMembers[member.role].push(member);
-    } else {
-      categorizedMembers["Member"].push(member); 
-    }
-  });
+  const categorizedMembers = categorizeMembers(members); // Use categorized data
 
   return (
     <div className={style.memberpage}>
@@ -45,7 +25,7 @@ function Members() {
         <p className={style.loadingtext}>Loading Members...</p>
       ) : (
         Object.entries(categorizedMembers).map(([category, members]) => (
-          <div className = {style.heads} key={category}>
+          <div className={style.heads} key={category}>
             <h1>{category}</h1>
             <div className={style.memberlist}>
               {members.length > 0 ? (
@@ -61,4 +41,3 @@ function Members() {
   );
 }
 
-export default Members;

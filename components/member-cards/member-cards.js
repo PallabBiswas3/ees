@@ -4,7 +4,7 @@ import { MdManageAccounts, MdDesignServices } from "react-icons/md";
 
 import styles from "../../styles/Members/member-cards.module.css";
 
-function MemberCards({ member }) {
+export default function MemberCards({ member }) {
   const placeholderImage = "https://via.placeholder.com/150?text=No+Image";
 
   return (
@@ -18,7 +18,6 @@ function MemberCards({ member }) {
       </div>
       <div className={styles.memberCardContent}>
         <p className={styles.memberCardName}>{member.name}</p>
-        <p className={styles.memberCardPosition}>{member.role}</p>
 
         {/* Team Badges */}
         {member.team?.length > 0 && (
@@ -77,4 +76,4 @@ function MemberCards({ member }) {
   );
 }
 
-export default MemberCards;
+
