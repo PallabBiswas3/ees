@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import MemberCards from "../../components/MemberCards/MemberCards.js";
-import "../../styles/Members/Members.css";
-
+import MemberCards from "../../components/member-cards/member-cards.js";
+import style from "../../styles/Members/members.module.css";
 function Members() {
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -41,14 +40,14 @@ function Members() {
   });
 
   return (
-    <div className="member-page">
+    <div className={style.memberpage}>
       {loading ? (
-        <p className="loading-text">Loading Members...</p>
+        <p className={style.loadingtext}>Loading Members...</p>
       ) : (
         Object.entries(categorizedMembers).map(([category, members]) => (
-          <div className="heads" key={category}>
+          <div className = {style.heads} key={category}>
             <h1>{category}</h1>
-            <div className="member-list">
+            <div className={style.memberlist}>
               {members.length > 0 ? (
                 members.map((member) => <MemberCards key={member._id} member={member} />)
               ) : (

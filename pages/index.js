@@ -1,8 +1,8 @@
 
 "use client";
-import Header from "../components/Header/Header";
-import Footer from "../components/Footer/Footer";
-import Main from "../components/Home/Main";
+import Header from "../components/layout/header";
+import Footer from "../components/layout/footer";
+import Main from "./home/home";
 
 export default function Home() {
   return (
