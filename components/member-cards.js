@@ -2,7 +2,7 @@ import React from "react";
 import { FaSquareXTwitter, FaInstagram, FaLinkedin, FaLaptopCode } from "react-icons/fa6";
 import { MdManageAccounts, MdDesignServices } from "react-icons/md";
 
-import styles from "../../styles/Members/member-cards.module.css";
+import styles from "../styles/member-cards.module.css";
 
 export default function MemberCards({ member }) {
   const placeholderImage = "https://via.placeholder.com/150?text=No+Image";

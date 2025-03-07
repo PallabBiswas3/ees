@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import MemberCards from "../../components/member-cards/member-cards.js";
-import style from "../../styles/Members/members.module.css";
-import { fetchMembersData, categorizeMembers } from "../../components/utils/fetch-members-data"; // Import utilities
+import MemberCards from "../components/member-cards.js";
+import style from "../styles/members.module.css";
+import { fetchMembersData, categorizeMembers } from "../components/fetch-members-data"; 
 
 export default function Members (){
   const [members, setMembers] = useState([]);
@@ -17,7 +17,7 @@ export default function Members (){
     loadMembers();
   }, []);
 
-  const categorizedMembers = categorizeMembers(members); // Use categorized data
+  const categorizedMembers = categorizeMembers(members); 
 
   return (
     <div className={style.memberpage}>
