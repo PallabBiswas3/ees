@@ -1,0 +1,22 @@
+[
+    {
+      "eventName": "Tech Fusion 2025",
+      "eventInfo": {
+        "date": "March 25, 2025",
+        "location": "Main Auditorium, Innovation Block",
+        "time": "10:00 AM - 4:00 PM"
+      },
+      "posterImage": "/assets/images/event-poster1.jpg",
+      "details": "An exciting tech fest bringing students and industry professionals together.",
+      "activities": [
+        "AI Workshop",
+        "Hackathon",
+        "Startup Pitching"
+      ],
+      "gallery": [
+        "/assets/images/gallery1.jpg",
+        "/assets/images/gallery2.jpg"
+      ]
+    }
+  ]
+  

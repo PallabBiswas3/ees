@@ -1,44 +1,61 @@
-import React from "react";
+"use strict";
+"use client";
+import React, { useEffect, useState } from "react";
 import styles from "../../styles/Events/Event.css";
 
 const Event = () => {
+  const [events, setEvents] = useState([]);
+
+  useEffect(() => {
+    fetch("/data/eventData.json")
+      .then((res) => res.json())
+      .then((data) => setEvents(data))
+      .catch((err) => console.error("Failed to load events:", err));
+  }, []);
+
+  if (!events.length) return <div className="page-content">Loading...</div>;
+
   return (
     <div className="page-content">
-      <div className="event-name">
-        <h1>Event Name</h1>
-      </div>
+      {events.map((eventData, idx) => (
+        <div key={idx} className="event-section">
+          <div className="event-name">
+            <h1>{eventData.eventName}</h1>
+          </div>
 
-      <div className="content-box">
-        <div className="event-info">
-          <span className="info-label">Date:</span> <span className="info-value">March 25, 2025</span><br />
-          <span className="info-label">Location:</span> <span className="info-value">Main Auditorium</span><br />
-          <span className="info-label">Time:</span> <span className="info-value">10:00 AM - 4:00 PM</span><br />
-        </div>
+          <div className="content-box">
+            <div className="event-info">
+              <span className="info-label">Date:</span> <span className="info-value">{eventData.eventInfo.date}</span><br />
+              <span className="info-label">Location:</span> <span className="info-value">{eventData.eventInfo.location}</span><br />
+              <span className="info-label">Time:</span> <span className="info-value">{eventData.eventInfo.time}</span><br />
+            </div>
 
-        <div className="poster-image">
-          {/* <img src="/path/to/poster.jpg" alt="Event Poster" /> */}
-        </div>
+            <div className="poster-image">
+              {eventData.posterImage && <img src={eventData.posterImage} alt="Event Poster" />}
+            </div>
 
-        <div className="section">
-          <h2>Details</h2>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
-        </div>
+            <div className="section">
+              <h2>Details</h2>
+              <p>{eventData.details}</p>
+            </div>
 
-        <div className="section">
-          <h2>Activities</h2>
-          <ul>
-            <li>Workshops</li>
-            <li>Interactive Sessions</li>
-            <li>Competitions</li>
-          </ul>
-        </div>
+            <div className="section">
+              <h2>Activities</h2>
+              <ul>
+                {eventData.activities.map((activity, index) => (
+                  <li key={index}>{activity}</li>
+                ))}
+              </ul>
+            </div>
 
-        <div className="gallery">
-          {/* <img src="/path/to/image1.jpg" alt="Gallery 1" /> */}
-          {/* <img src="/path/to/image2.jpg" alt="Gallery 2" /> */}
-          {/* <img src="/path/to/image3.jpg" alt="Gallery 3" /> */}
+            <div className="gallery">
+              {eventData.gallery.map((image, index) => (
+                <img key={index} src={image} alt={`Gallery ${index + 1}`} />
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
+      ))}
     </div>
   );
 };
