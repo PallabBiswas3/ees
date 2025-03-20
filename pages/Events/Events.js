@@ -1,75 +1,44 @@
 import React from "react";
-import styles from "../../styles/Events/Event.css"; // Import CSS module
-//import Header from "../../components/layout/Header"; // Corrected import path and capitalization
+import styles from "../../styles/Events/Event.css";
 
 const Event = () => {
   return (
-    <div
-      class="pagecontent"
-
-    >
-      <div class="eventName"
-
-      >
+    <div className="page-content">
+      <div className="event-name">
         <h1>Event Name</h1>
       </div>
 
-      <div
-        className="transparent-box"
-     
-      >
-        <div
-          className="event-info"
-         
-        >
-          <span className="heading">Date:</span> <br />
-          <span className="heading">Location:</span>  <br />
-          <span className="heading">TIme:</span>  <br />
+      <div className="content-box">
+        <div className="event-info">
+          <span className="info-label">Date:</span> <span className="info-value">March 25, 2025</span><br />
+          <span className="info-label">Location:</span> <span className="info-value">Main Auditorium</span><br />
+          <span className="info-label">Time:</span> <span className="info-value">10:00 AM - 4:00 PM</span><br />
         </div>
 
-
-        <div className="posterimage">
-          {/* <img src="" /> */}
+        <div className="poster-image">
+          {/* <img src="/path/to/poster.jpg" alt="Event Poster" /> */}
         </div>
 
-
-
-
-
-        <div className="details">
-          <h2>Details:</h2>
-          {/* <img src="" /> */}
-        </div>
-        <div className="activities">
-          <h2>Activities:</h2>
-          {/* <img src="" /> */}
+        <div className="section">
+          <h2>Details</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
         </div>
 
-
-
-        <div className="image-container">
-          {/* <img src=""/> */}
+        <div className="section">
+          <h2>Activities</h2>
+          <ul>
+            <li>Workshops</li>
+            <li>Interactive Sessions</li>
+            <li>Competitions</li>
+          </ul>
         </div>
 
-
-
-        <div className="image-container">
-          {/* <img src="" /> */}
-        </div>
-
-
-
-
-
-        <div className="image-container">
-          {/* <img src="" /> */}
-
+        <div className="gallery">
+          {/* <img src="/path/to/image1.jpg" alt="Gallery 1" /> */}
+          {/* <img src="/path/to/image2.jpg" alt="Gallery 2" /> */}
+          {/* <img src="/path/to/image3.jpg" alt="Gallery 3" /> */}
         </div>
       </div>
-
-
-
-
     </div>
   );
 };
