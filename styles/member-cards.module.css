@@ -1,0 +1,85 @@
+
+.memberCard {
+  border-radius: 10px;
+  background: #033a8b89;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  text-align: center;
+  width: 220px;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.memberCard:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Image Wrapper for Hover Effect */
+.memberImageWrapper {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 20px;
+}
+
+.memberCardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 0.3s ease-in-out;
+}
+
+.memberCard:hover .memberCardImg {
+  transform: scale(1.1);
+}
+
+/* Name and Position */
+.memberCardContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.memberCardName {
+  font-size: 18px;
+  font-weight: bold;
+  color: #faf8f8;
+}
+
+.memberCardPosition {
+  font-size: 16px;
+  font-weight: normal;
+  color: rgba(255, 255, 255, 0.779);
+}
+.teamNames{
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  
+}
+.teamNames:hover{
+  cursor: pointer;
+}
+.teamBadge {
+  font-size: 1.4rem;
+  color: rgba(255, 255, 255, 0.642);
+  transition: color 0.3s ease-in-out;
+}
+
+/* Social Media Icons */
+.socialIcons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.icon {
+  font-size: 1.6rem;
+  color: rgba(255, 255, 255, 0.642);
+  transition: color 0.3s ease-in-out;
+}
+
+.icon:hover {
+  color: #007bff;
+}
