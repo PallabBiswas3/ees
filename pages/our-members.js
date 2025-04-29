@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import MemberCards from "../components/member-cards.js";
 import style from "../styles/members.module.css";
-import { fetchMembersData, categorizeMembers } from "../components/fetch-members-data"; 
+import { fetchMembersData, categorizeMembers } from "../utils/fetch-members-data.js"; 
+import Head from "next/head.js";
 
 export default function Members (){
   const [members, setMembers] = useState([]);
@@ -21,6 +22,9 @@ export default function Members (){
 
   return (
     <div className={style.memberpage}>
+      <Head>
+        <title>Members</title>
+      </Head>
       {loading ? (
         <p className={style.loadingtext}>Loading Members...</p>
       ) : (
