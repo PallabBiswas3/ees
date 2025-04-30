@@ -1,25 +1,31 @@
 .material {
-padding: 40px 20px;
-  background-color: #121212;
-  color: #ededed;
+  padding: 2rem;
+  background: linear-gradient(to right, #f0f4ff, #e0f7fa);
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  
+  color: #e5e5e5;
   text-align: center;
 }
 
-.cards_list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 30px;
-}
-
 .material_heading {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
   color: #ffcc00;
+  font-weight: 700;
 }
 
 .material_subheading {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 300;
-  color: #aaa;
+  color: #bbbbbb;
+  max-width: 700px;
+  margin: 0 auto 40px;
+}
+
+.cards_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  padding: 0 20px;
 }

@@ -11,10 +11,13 @@ export default function Material() {
       <Head>
         <title>Study Material</title>
       </Head>
-      <h1 className={styles.material_heading}>Study Resources by Year</h1>
-      <h2 className={styles.material_subheading}>Explore the best apps, books, and websites to excel in Electrical Engineering.</h2>
 
-      <div className={styles.cards_list}>
+      <h1 className={styles.material_heading}>Study Resources by Year</h1>
+      <h2 className={styles.material_subheading}>
+        Explore curated apps, books, and websites to excel in Electrical Engineering.
+      </h2>
+
+      <div className={styles.cards_grid}>
         {materials.map((item, index) => (
           <MaterialCard key={index} {...item} />
         ))}
