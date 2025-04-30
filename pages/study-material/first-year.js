@@ -2,56 +2,71 @@ import Head from "next/head";
 import Image from "next/image";
 import styles from "../../styles/ThirdYear.module.css";
 
-export default function ThirdYear() {
-  const studyMaterials = [
-    {
-      title: "Previous Year Questions",
-      description: "Access PYQs for all subjects from past exams.",
-      image: "/images/pyq.png",
-    },
-    {
-      title: "Recommended Books",
-      description: "Standard textbooks and references to build concepts.",
-      image: "/images/books.png",
-    },
-    {
-      title: "Notes",
-      description: "Concise, well-organized notes for quick revision.",
-      image: "/images/notes.png",
-    },
-  ];
+export async function getServerSideProps() {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/materials?year=first`);
+  const materials = await res.json();
 
-  const apps = [
-    { title: "Notion", image: "/images/notion.png" },
-    { title: "OneNote", image: "/images/onenote.png" },
-    { title: "Coursera", image: "/images/coursera.png" },
-  ];
+  // Separate study material and apps
+  const studyMaterials = materials.filter((item) => item.categoryType === "study");
+  const apps = materials.filter((item) => item.categoryType === "app");
 
+  return {
+    props: {
+      studyMaterials,
+      apps,
+    },
+  };
+}
+
+export default function FirstYear({ studyMaterials, apps }) {
   return (
     <div className={styles.container}>
       <Head>
         <title>First-Year</title>
       </Head>
 
-      <h1 className={styles.heading}>THIRD YEAR STUDY MATERIAL</h1>
+      <h1 className={styles.heading}>FIRST YEAR STUDY MATERIAL</h1>
 
       <div className={styles.cardGrid}>
         {studyMaterials.map((item, idx) => (
-          <div key={idx} className={styles.card}>
-            <Image src={item.image} alt={item.title} width={80} height={80} />
-            <h2>{item.title}</h2>
+          <a
+            key={idx}
+            className={styles.card}
+            href={item.link}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Image
+              src={`/images/${item.image}`}
+              alt={item.category}
+              width={80}
+              height={80}
+            />
+            <h2>{item.category}</h2>
             <p>{item.description}</p>
-          </div>
+          </a>
         ))}
       </div>
 
       <h2 className={styles.subheading}>Useful Apps and Websites</h2>
       <div className={styles.cardGrid}>
         {apps.map((app, idx) => (
-          <div key={idx} className={styles.card}>
-            <Image src={app.image} alt={app.title} width={60} height={60} />
-            <h3>{app.title}</h3>
-          </div>
+          <a
+            key={idx}
+            className={styles.card}
+            href={app.link}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Image
+              src={`/images/${app.image}`}
+              alt={app.category}
+              width={60}
+              height={60}
+            />
+            <h3>{app.category}</h3>
+            <p>{app.description}</p>
+          </a>
         ))}
       </div>
     </div>
