@@ -3,19 +3,29 @@ import Image from "next/image";
 import styles from "../../styles/ThirdYear.module.css";
 
 export async function getServerSideProps() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/materials?year=first`);
-  const materials = await res.json();
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/materials?year=first`);
+    const materials = await res.json();
 
-  // Separate study material and apps
-  const studyMaterials = materials.filter((item) => item.categoryType === "study");
-  const apps = materials.filter((item) => item.categoryType === "app");
+    // Filter based on available data
+    const studyMaterials = materials.filter((item) => item.category !== "App");
+    const apps = materials.filter((item) => item.category === "App");
 
-  return {
-    props: {
-      studyMaterials,
-      apps,
-    },
-  };
+    return {
+      props: {
+        studyMaterials,
+        apps,
+      },
+    };
+  } catch (error) {
+    console.error("Error fetching third-year materials:", error);
+    return {
+      props: {
+        studyMaterials: [],
+        apps: [],
+      },
+    };
+  }
 }
 
 export default function FirstYear({ studyMaterials, apps }) {
@@ -28,20 +38,22 @@ export default function FirstYear({ studyMaterials, apps }) {
       <h1 className={styles.heading}>FIRST YEAR STUDY MATERIAL</h1>
 
       <div className={styles.cardGrid}>
-        {studyMaterials.map((item, idx) => (
+        {studyMaterials.map((item) => (
           <a
-            key={idx}
+            key={item._id}
             className={styles.card}
             href={item.link}
             target="_blank"
             rel="noreferrer"
           >
-            <Image
-              src={`/images/${item.image}`}
-              alt={item.category}
-              width={80}
-              height={80}
-            />
+            {item.image && (
+              <Image
+                src={`/images/${item.image}`}
+                alt={item.category}
+                width={80}
+                height={80}
+              />
+            )}
             <h2>{item.category}</h2>
             <p>{item.description}</p>
           </a>
@@ -50,22 +62,24 @@ export default function FirstYear({ studyMaterials, apps }) {
 
       <h2 className={styles.subheading}>Useful Apps and Websites</h2>
       <div className={styles.cardGrid}>
-        {apps.map((app, idx) => (
+        {apps.map((app) => (
           <a
-            key={idx}
+            key={app._id}
             className={styles.card}
             href={app.link}
             target="_blank"
             rel="noreferrer"
           >
-            <Image
-              src={`/images/${app.image}`}
-              alt={app.category}
-              width={60}
-              height={60}
-            />
-            <h3>{app.category}</h3>
-            <p>{app.description}</p>
+            {app.image && (
+              <Image
+                src={`/images/${app.image}`}
+                alt={app.title || app.category}
+                width={60}
+                height={60}
+              />
+            )}
+            <h3>{app.title || app.category}</h3>
+            <p>{app.description || "Click to explore this app."}</p>
           </a>
         ))}
       </div>
