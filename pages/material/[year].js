@@ -59,6 +59,21 @@ export default function YearMaterial({ year, studyMaterials, apps }) {
           </a>
         ))}
       </div>
+      <h2 className={styles.subheading}>{year.toUpperCase()} Year Subject's Expert Opinion</h2>
+      <div className={styles.cardGrid}>
+        {apps.map((app, idx) => (
+          <a key={idx} className={styles.card} href={app.link} target="_blank" rel="noreferrer">
+            <Image
+              src={`/images/${app.image}`}
+              alt={app.category}
+              width={60}
+              height={60}
+            />
+            <h3>{app.title}</h3>
+            <p>{app.description}</p>
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
