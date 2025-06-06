@@ -1,10 +1,8 @@
 .container {
   min-height: 100vh;
-  background-color: #0c0d0e;
-  align-items: center;
-  text-align: center;
-  color: white;
-  font-family: sans-serif;
+  background-color: #f9fafb;
+  color: #111827;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .header {
@@ -19,15 +17,16 @@
   max-width: 64rem;
   margin: 0 auto;
   padding: 1rem;
+  color: white;
 }
 
 .logo {
-  font-size: 1.875rem;
-  font-weight: bold;
+  font-size: 2rem;
+  font-weight: 700;
 }
 
 .navLinks a {
-  margin-left: 1rem;
+  margin-left: 1.5rem;
   color: white;
   text-decoration: none;
   font-weight: 500;
@@ -35,16 +34,15 @@
 }
 
 .navLinks a:hover {
-  color: #cbd5e1;
+  color: #bfdbfe;
 }
 
-/* SLIDER STYLES */
 .sliderWrapper {
   position: relative;
   width: 100%;
   max-width: 64rem;
-  height: 16rem;
-  margin: 1.5rem auto 0;
+  height: 20rem;
+  margin: 2rem auto 0;
   overflow: hidden;
   border-radius: 1rem;
   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
@@ -61,12 +59,6 @@
   z-index: 1;
 }
 
-.slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .slide.active {
   left: 0;
   opacity: 1;
@@ -80,14 +72,8 @@
   text-align: center;
   color: white;
   text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
-  opacity: 0;
-  transition: opacity 0.5s ease;
   pointer-events: none;
-}
-
-.sliderWrapper:hover .heroOverlay {
-  opacity: 1;
-  pointer-events: auto;
+  font-size: 1.5rem;
 }
 
 .dots {
@@ -99,7 +85,8 @@
   gap: 0.5rem;
 }
 
-.dot, .activeDot {
+.dot,
+.activeDot {
   height: 12px;
   width: 12px;
   border-radius: 50%;
@@ -112,13 +99,77 @@
   background: white;
 }
 
+.aboutSection {
+  padding: 4rem 1rem;
+  background: #eff6ff;
+  text-align: center;
+}
+
+.aboutSection h2 {
+  font-size: 2.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #1e3a8a;
+}
+
+.aboutSection p {
+  max-width: 720px;
+  margin: auto;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #374151;
+}
+
+.eventsSection {
+  padding: 3rem 50px;
+  text-align: center;
+  background-color: #f1f5f9;
+}
+
+.eventsSection h2 {
+  font-size: 2rem;
+  color: #1e3a8a;
+  margin-bottom: 1.5rem;
+}
+
+.carouselWrapper {
+  overflow: hidden;
+  max-width: 900px;
+  margin: auto;
+  padding: 0 1rem; /* Ensure padding inside to prevent overflow */
+  box-sizing: border-box;
+}
+
+.carousel {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+  gap: 1rem; /* Add spacing between cards */
+}
+
+.eventCard {
+  flex: 0 0 calc(50% - 0.4rem); /* Two cards per row with spacing */
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  color: #1e293b;
+  transition: transform 0.3s;
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+
+.eventCard:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
 .announcementBar {
-  align-items: center;
   background-color: #1e40af;
   padding: 0.75rem 1rem;
-  margin-top: 1rem;
   font-weight: 500;
   color: #f1f5f9;
+  text-align: center;
 }
 
 .announcementBar a {
@@ -128,21 +179,20 @@
 
 .cardContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1.5rem;
   max-width: 64rem;
-  margin: 2.5rem auto 0;
+  margin: 3rem auto;
   padding: 0 1rem;
 }
 
 .card {
   background-color: white;
   border-radius: 1rem;
-  padding: 1.5rem;
+  padding: 2rem;
   font-weight: 600;
   color: #1e3a8a;
-  text-decoration: none;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -152,39 +202,20 @@
 }
 
 .footer {
-  margin-top: 3rem;
   background-color: #1e3a8a;
   padding: 2rem 1rem;
   color: white;
-  font-size: 0.875rem;
   text-align: center;
+  font-size: 0.9rem;
 }
 
 .footer a {
   color: #93c5fd;
-  text-decoration: none;
   margin: 0 0.5rem;
+  text-decoration: none;
   font-weight: 500;
 }
 
 .footer a:hover {
   text-decoration: underline;
-}
-
-.cardContainer .card {
-  font-size: 0.95rem;
-  line-height: 1.4;
-  text-align: left;
-}
-
-.cardContainer .card:nth-child(1)::before {
-  content: "📌 ";
-}
-
-.cardContainer .card:nth-child(2)::before {
-  content: "📌 ";
-}
-
-.cardContainer .card:nth-child(3)::before {
-  content: "📌 ";
 }
