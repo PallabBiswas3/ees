@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Slider from '../components/layout/slider';
+import HeroSlider from '../components/layout/HeroSlider';
 import styles from "../styles/landing.module.css";
 
 const images = [
@@ -16,7 +18,6 @@ const events = [
   {title: "AI+EE Workshop",desc: "Learn how machine learning is revolutionizing signal processing, fault detection, and energy consumption modeling. This workshop includes practical labs using Python, MATLAB, and embedded platforms to apply ML techniques in real-world electrical systems."},
   {title: "Freshers’ Orientation",desc: "Get acquainted with departmental resources, ongoing research, senior mentorship, and lab facilities. Interactive sessions will help new students understand the academic journey ahead, including elective choices, project ideas, career paths, and opportunities for innovation within EE."}
 ];
-
 export default function Home() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -31,14 +32,15 @@ export default function Home() {
   }, [paused, index]);
 
   useEffect(() => {
-    const eventInterval = setInterval(() => {
-      setEventIndex((prev) => (prev + 1) % (events.length - 1));
-    }, 3000);
-    return () => clearInterval(eventInterval);
+    const interval = setInterval(() => {
+      setEventIndex((prev) => (prev + 1) % Math.ceil(events.length / 2));
+    }, 5000);
+    return () => clearInterval(interval);
   }, []);
 
   return (
     <div className={styles.container}>
+      {/* Header */}
       <header className={styles.header}>
         <div className={styles.navbar}>
           <div className={styles.logo}>⚡ EES IIT Kharagpur</div>
@@ -51,34 +53,11 @@ export default function Home() {
         </div>
       </header>
 
-      <div
-        className={styles.sliderWrapper}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        {images.map((img, i) => (
-          <div
-            key={i}
-            className={`${styles.slide} ${i === index ? styles.active : ""}`}
-          >
-            <Image src={img} alt={`Slide ${i}`} layout="fill" objectFit="cover" />
-          </div>
-        ))}
-        <div className={styles.heroOverlay}>
-          <h1>Innovate. Inspire. Illuminate.</h1>
-          <p>Discover the heartbeat of electrical engineering at IIT Kharagpur</p>
-        </div>
-        <div className={styles.dots}>
-          {images.map((_, i) => (
-            <span
-              key={i}
-              className={i === index ? styles.activeDot : styles.dot}
-              onClick={() => setIndex(i)}
-            ></span>
-          ))}
-        </div>
-      </div>
+      {/* Hero Slider */}
+      <HeroSlider/>
+      
 
+      {/* About */}
       <section className={styles.aboutSection}>
         <h2>About Us</h2>
         <p>
@@ -89,39 +68,25 @@ export default function Home() {
         </p>
       </section>
 
+      {/* Events */}
       <section className={styles.eventsSection}>
         <h2>Our Events</h2>
-        <div className={styles.carouselWrapper}>
-          <div
-            className={styles.carousel}
-            style={{ transform: `translateX(-${eventIndex * 50}%)` }}
-          >
-            {events.map((event, i) => (
-              <div className={styles.eventCard} key={i}>
-                <h3>{event.title}</h3>
-                <p>{event.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <Slider />
       </section>
 
+      {/* Announcements */}
       <div className={styles.announcementBar}>
         Upcoming: Inter-Department Tech Quiz & Networking Night on 21st June! <a href="/events">Know more →</a>
       </div>
 
+      {/* Cards */}
       <div className={styles.cardContainer}>
-        <div className={styles.card}>
-          🚀 We’re launching the EE Innovation Lab this semester. Open to all students interested in real-time R&D.
-        </div>
-        <div className={styles.card}>
-          🧠 New Machine Learning with Signal Processing sessions every Thursday evening in Lab 112.
-        </div>
-        <div className={styles.card}>
-          🤝 Looking to mentor juniors? Join the Peer Mentorship Program by filling out the Google Form on the Members page.
-        </div>
+        <div className={styles.card}>🚀 We’re launching the EE Innovation Lab this semester. Open to all students interested in real-time R&D.</div>
+        <div className={styles.card}>🧠 New Machine Learning with Signal Processing sessions every Thursday evening in Lab 112.</div>
+        <div className={styles.card}>🤝 Looking to mentor juniors? Join the Peer Mentorship Program by filling out the Google Form on the Members page.</div>
       </div>
 
+      {/* Footer */}
       <footer className={styles.footer}>
         <div>Contact: <a href="mailto:eesociety@iitkgp.ac.in">eesociety@iitkgp.ac.in</a></div>
         <div>
@@ -130,7 +95,7 @@ export default function Home() {
           <a href="https://www.linkedin.com/company/eesiitkgp/">LinkedIn</a> |
           <a href="https://www.facebook.com/eesociety.iitkgp">Facebook</a>
         </div>
-        <div>&copy; 2025 EESoc, IIT Kharagpur. All rights reserved.</div>
+        <div>&copy; 2025 EES, IIT Kharagpur. All rights reserved.</div>
       </footer>
     </div>
   );

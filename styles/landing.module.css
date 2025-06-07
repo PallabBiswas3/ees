@@ -65,17 +65,6 @@
   z-index: 2;
 }
 
-.heroOverlay {
-  position: absolute;
-  top: 30%;
-  width: 100%;
-  text-align: center;
-  color: white;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
-  pointer-events: none;
-  font-size: 1.5rem;
-}
-
 .dots {
   position: absolute;
   bottom: 1rem;
@@ -163,6 +152,32 @@
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
   cursor: pointer;
 }
+.buttonGroup {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.buttonGroup button {
+  background-color: #1e3a8a;
+  color: white;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  font-size: 1.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.buttonGroup button:hover {
+  background-color: #1e40af;
+}
+
+.buttonGroup button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
 
 .announcementBar {
   background-color: #1e40af;
@@ -218,4 +233,30 @@
 
 .footer a:hover {
   text-decoration: underline;
+}
+@media (max-width: 768px) {
+  .eventCard {
+    flex: 0 0 100%;
+  }
+
+  .carouselWrapper {
+    padding: 0;
+  }
+
+  .cardContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .heroOverlay {
+    font-size: 1.2rem;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navLinks a {
+    margin: 0.5rem 0;
+  }
 }
