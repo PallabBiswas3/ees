@@ -76,4 +76,39 @@
   .activeDot {
     background: white;
   }
+
+  @media (max-width: 768px) {
+    .sliderWrapper {
+      height: 40vh;
+    }
+  
+    .heading {
+      font-size: 2rem;
+    }
+  
+    .subheading {
+      font-size: 1rem;
+      margin: 0.5rem;
+      max-width: 90%;
+    }
+  
+    .dots {
+      bottom: 0.5rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .sliderWrapper {
+      height: 35vh;
+    }
+  
+    .heading {
+      font-size: 1.5rem;
+    }
+  
+    .subheading {
+      font-size: 0.9rem;
+    }
+  }
+  
   

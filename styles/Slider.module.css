@@ -32,4 +32,31 @@
     color: #424242;
     line-height: 1.4;
   }
+  @media (max-width: 768px) {
+    .card {
+      padding: 1rem;
+    }
+  
+    .title {
+      font-size: 1rem;
+    }
+  
+    .desc {
+      font-size: 0.9rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .card {
+      padding: 0.75rem;
+    }
+  
+    .title {
+      font-size: 0.95rem;
+    }
+  
+    .desc {
+      font-size: 0.85rem;
+    }
+  }
   

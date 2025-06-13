@@ -22,7 +22,7 @@ export default function Home() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [eventIndex, setEventIndex] = useState(0);
-
+  const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     if (paused) return;
     const interval = setInterval(() => {
@@ -42,15 +42,26 @@ export default function Home() {
     <div className={styles.container}>
       {/* Header */}
       <header className={styles.header}>
-        <div className={styles.navbar}>
-          <div className={styles.logo}>⚡ EES IIT Kharagpur</div>
-          <nav className={styles.navLinks}>
-            <a href="/">Home</a>
-            <a href="/study-material">Study Material</a>
-            <a href="/members">Members</a>
-            <a href="/events">Events</a>
-          </nav>
-        </div>
+      <div className={styles.navbar}>
+  <div className={styles.logo}>⚡ EES IIT Kharagpur</div>
+
+  <nav className={`${styles.navLinks} ${menuOpen ? styles.showMenu : ''}`}>
+    <a href="/">Home</a>
+    <a href="/study-material">Study Material</a>
+    <a href="/members">Members</a>
+    <a href="/events">Events</a>
+  </nav>
+
+  <div
+    className={styles.hamburger}
+    onClick={() => setMenuOpen(!menuOpen)}
+  >
+    <div className={styles.hambLine}></div>
+    <div className={styles.hambLine}></div>
+    <div className={styles.hambLine}></div>
+  </div>
+</div>
+
       </header>
 
       {/* Hero Slider */}

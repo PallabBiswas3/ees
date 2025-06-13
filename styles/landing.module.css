@@ -19,6 +19,20 @@
   padding: 1rem;
   color: white;
 }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hambLine {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+}
+
+
 
 .logo {
   font-size: 2rem;
@@ -258,5 +272,32 @@
 
   .navLinks a {
     margin: 0.5rem 0;
+  }
+}
+@media screen and (max-width: 768px) {
+  .navLinks {
+    position: absolute;
+    top: 64px;
+    left: -100%;
+    flex-direction: column;
+    background-color: #1e3a8a;
+    width: 100%;
+    height: calc(100vh - 64px);
+    padding: 2rem;
+    transition: left 0.3s ease-in-out;
+    z-index: 10;
+  }
+
+  .navLinks.showMenu {
+    left: 0;
+  }
+
+  .navLinks a {
+    margin: 1rem 0;
+    display: block;
+  }
+
+  .hamburger {
+    display: flex;
   }
 }

@@ -38,14 +38,27 @@ const Slider = () => {
   return (
     <div className={styles.sliderContainer}>
       <Swiper
-        modules={[Navigation, Pagination, Autoplay]}
-        spaceBetween={30}
-        slidesPerView={3}
-        navigation
-        pagination={{ clickable: true }}
-        loop={true}
-        autoplay={{ delay: 2500 }}
-      >
+  modules={[Navigation, Pagination, Autoplay]}
+  loop={true}
+  navigation
+  pagination={{ clickable: true }}
+  autoplay={{ delay: 2500 }}
+  breakpoints={{
+    0: {
+      slidesPerView: 1,
+      spaceBetween: 16,
+    },
+    550: {
+      slidesPerView: 2,
+      spaceBetween: 20,
+    },
+    768: {
+      slidesPerView: 3,
+      spaceBetween: 30,
+    },
+  }}
+>
+
         {events.map((event, index) => (
           <SwiperSlide key={index} className={styles.card}>
             <h3 className={styles.title}>{event.title}</h3>
