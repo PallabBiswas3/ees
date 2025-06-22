@@ -1,0 +1,154 @@
+.navigation {
+    height: 80px;
+    background: linear-gradient(135deg, #0d0250, #200267);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-bottom: 2px solid #4a00e0;
+  }
+  
+  .brand a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .logo {
+    background: linear-gradient(45deg, #8e2de2, #4a00e0);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Hamburger toggle */
+  .navToggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 101;
+    width: 40px;
+    height: 40px;
+    position: relative;
+  }
+  
+  .navToggle span {
+    height: 3px;
+    width: 30px;
+    background: #ffffff;
+    margin: 3px 0;
+    transition: 0.4s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+    border-radius: 2px;
+    display: block;
+    transform-origin: center;
+  }
+  
+  /* Improved Hamburger to Cross (X) Animation */
+  .navToggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+  
+  .navToggle.active span:nth-child(2) {
+    opacity: 0;
+    transform: scale(0);
+  }
+  
+  .navToggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+  
+  /* Nav list */
+  .navList {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 20px;
+  }
+  
+  .navItem a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 16px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+  }
+  
+  .navItem a:hover {
+    color: #8e2de2;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .navItem a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #8e2de2;
+    transition: width 0.3s ease;
+  }
+  
+  .navItem a:hover::after {
+    width: 100%;
+  }
+  
+  /* Mobile styles */
+  @media (max-width: 768px) {
+    .navigation {
+      padding: 0 20px;
+      height: 70px;
+    }
+    
+    .navToggle {
+      display: flex;
+    }
+  
+    .navList {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(135deg, #0d0250, #200267);
+      padding: 20px 0;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      z-index: 99;
+    }
+  
+    .navList.show {
+      display: flex;
+    }
+  
+    .navItem {
+      width: 100%;
+      text-align: center;
+    }
+  
+    .navItem a {
+      display: block;
+      padding: 15px;
+      line-height: normal;
+      font-size: 1.2rem;
+    }
+    
+    .navItem a:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+  }
+  

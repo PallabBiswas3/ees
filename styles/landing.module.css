@@ -10,97 +10,6 @@
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 1rem;
-  color: white;
-}
-.hamburger {
-  display: none;
-  flex-direction: column;
-  cursor: pointer;
-  gap: 5px;
-}
-
-.hambLine {
-  width: 25px;
-  height: 3px;
-  background-color: white;
-}
-
-
-
-.logo {
-  font-size: 2rem;
-  font-weight: 700;
-}
-
-.navLinks a {
-  margin-left: 1.5rem;
-  color: white;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.3s ease;
-}
-
-.navLinks a:hover {
-  color: #bfdbfe;
-}
-
-.sliderWrapper {
-  position: relative;
-  width: 100%;
-  max-width: 64rem;
-  height: 20rem;
-  margin: 2rem auto 0;
-  overflow: hidden;
-  border-radius: 1rem;
-  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
-}
-
-.slide {
-  position: absolute;
-  top: 0;
-  left: 100%;
-  width: 100%;
-  height: 100%;
-  transition: all 1s ease;
-  opacity: 0;
-  z-index: 1;
-}
-
-.slide.active {
-  left: 0;
-  opacity: 1;
-  z-index: 2;
-}
-
-.dots {
-  position: absolute;
-  bottom: 1rem;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.dot,
-.activeDot {
-  height: 12px;
-  width: 12px;
-  border-radius: 50%;
-  background: gray;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.activeDot {
-  background: white;
-}
 
 .aboutSection {
   padding: 4rem 1rem;
@@ -133,64 +42,6 @@
   font-size: 2rem;
   color: #1e3a8a;
   margin-bottom: 1.5rem;
-}
-
-.carouselWrapper {
-  overflow: hidden;
-  max-width: 900px;
-  margin: auto;
-  padding: 0 1rem; /* Ensure padding inside to prevent overflow */
-  box-sizing: border-box;
-}
-
-.carousel {
-  display: flex;
-  transition: transform 0.6s ease-in-out;
-  gap: 1rem; /* Add spacing between cards */
-}
-
-.eventCard {
-  flex: 0 0 calc(50% - 0.4rem); /* Two cards per row with spacing */
-  background: white;
-  border-radius: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  text-align: left;
-  color: #1e293b;
-  transition: transform 0.3s;
-  padding: 1.25rem;
-  box-sizing: border-box;
-}
-
-.eventCard:hover {
-  transform: scale(1.03);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-}
-.buttonGroup {
-  margin-top: 1rem;
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.buttonGroup button {
-  background-color: #1e3a8a;
-  color: white;
-  border: none;
-  padding: 0.5rem 1.2rem;
-  font-size: 1.5rem;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-
-.buttonGroup button:hover {
-  background-color: #1e40af;
-}
-
-.buttonGroup button:disabled {
-  background-color: #94a3b8;
-  cursor: not-allowed;
 }
 
 .announcementBar {
@@ -248,56 +99,11 @@
 .footer a:hover {
   text-decoration: underline;
 }
+
+/* Combined Media Query */
 @media (max-width: 768px) {
-  .eventCard {
-    flex: 0 0 100%;
-  }
-
-  .carouselWrapper {
-    padding: 0;
-  }
-
   .cardContainer {
     grid-template-columns: 1fr;
   }
 
-  .heroOverlay {
-    font-size: 1.2rem;
-  }
-
-  .navbar {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .navLinks a {
-    margin: 0.5rem 0;
-  }
-}
-@media screen and (max-width: 768px) {
-  .navLinks {
-    position: absolute;
-    top: 64px;
-    left: -100%;
-    flex-direction: column;
-    background-color: #1e3a8a;
-    width: 100%;
-    height: calc(100vh - 64px);
-    padding: 2rem;
-    transition: left 0.3s ease-in-out;
-    z-index: 10;
-  }
-
-  .navLinks.showMenu {
-    left: 0;
-  }
-
-  .navLinks a {
-    margin: 1rem 0;
-    display: block;
-  }
-
-  .hamburger {
-    display: flex;
-  }
 }
