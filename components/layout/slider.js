@@ -19,19 +19,19 @@ const events = [
   {
     title: "Hackathon 2.0",
     desc: "Form teams, brainstorm solutions, and rapidly prototype ideas using microcontrollers, sensors, and AI tools. From building assistive devices to energy-efficient systems, this adrenaline-pumping event promotes creativity, coding, circuit design, and teamwork under time pressure."
-  },
-  {
-    title: "Industrial Visit",
-    desc: "Go beyond textbooks and witness large-scale manufacturing, automation processes, control systems, and industrial safety protocols in action. These visits offer a practical understanding of electrical infrastructure, power generation, and engineering workflows in corporate environments."
-  },
-  {
-    title: "AI+EE Workshop",
-    desc: "Learn how machine learning is revolutionizing signal processing, fault detection, and energy consumption modeling. This workshop includes practical labs using Python, MATLAB, and embedded platforms to apply ML techniques in real-world electrical systems."
-  },
-  {
-    title: "Freshers’ Orientation",
-    desc: "Get acquainted with departmental resources, ongoing research, senior mentorship, and lab facilities. Interactive sessions will help new students understand the academic journey ahead, including elective choices, project ideas, career paths, and opportunities for innovation within EE."
   }
+  // {
+  //   title: "Industrial Visit",
+  //   desc: "Go beyond textbooks and witness large-scale manufacturing, automation processes, control systems, and industrial safety protocols in action. These visits offer a practical understanding of electrical infrastructure, power generation, and engineering workflows in corporate environments."
+  // },
+  // {
+  //   title: "AI+EE Workshop",
+  //   desc: "Learn how machine learning is revolutionizing signal processing, fault detection, and energy consumption modeling. This workshop includes practical labs using Python, MATLAB, and embedded platforms to apply ML techniques in real-world electrical systems."
+  // },
+  // {
+  //   title: "Freshers’ Orientation",
+  //   desc: "Get acquainted with departmental resources, ongoing research, senior mentorship, and lab facilities. Interactive sessions will help new students understand the academic journey ahead, including elective choices, project ideas, career paths, and opportunities for innovation within EE."
+  // }
 ];
 
 const Slider = () => {
@@ -47,14 +47,6 @@ const Slider = () => {
     0: {
       slidesPerView: 1,
       spaceBetween: 16,
-    },
-    550: {
-      slidesPerView: 2,
-      spaceBetween: 20,
-    },
-    768: {
-      slidesPerView: 3,
-      spaceBetween: 30,
     },
   }}
 >

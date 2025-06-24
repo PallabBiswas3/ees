@@ -43,13 +43,13 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Auto-play for HeroSlider images
-  useEffect(() => {
-    if (paused) return;
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % images.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [paused]);
+  // useEffect(() => {
+  //   if (paused) return;
+  //   const interval = setInterval(() => {
+  //     setIndex((prev) => (prev + 1) % images.length);
+  //   }, 4000);
+  //   return () => clearInterval(interval);
+  // }, [paused]);
 
   return (
     <div className={styles.container}>
@@ -57,21 +57,21 @@ export default function Home() {
       <Navbar />
       {/* ------------------ SLIDER ------------------ */}
       <div className={styles.heroImage}>
-  <Image
-    src="/images/slide1.jpg" // your desired image path
-    alt="Hero Banner"
-    layout="fill"
-    objectFit="cover"
-    quality={90}
-    priority
-  />
-  <div className={styles.centeredText}>
-    <h3 className={styles.heading}>Innovate Inspire Illuminate</h3>
-    <h4 className={styles.subheading}>
-      Discover the heartbeat of electrical engineering at IIT Kharagpur
-    </h4>
-  </div>
-</div>
+        <Image
+          src="/images/slide1.jpg" // your desired image path
+          alt="Hero Banner"
+          layout="fill"
+          objectFit="cover"
+          quality={90}
+          priority
+        />
+        <div className={styles.centeredText}>
+          <h3 className={styles.heading}>Innovate Inspire Illuminate</h3>
+          <h4 className={styles.subheading}>
+            Discover the heartbeat of electrical engineering at IIT Kharagpur
+          </h4>
+        </div>
+      </div>
 
 
       {/* ------------------ ABOUT US ------------------ */}
@@ -93,10 +93,10 @@ export default function Home() {
       </section>
 
       {/* ------------------ ANNOUNCEMENT BAR ------------------ */}
-      <div className={styles.announcementBar}>
+      {/* <div className={styles.announcementBar}>
         Upcoming: Inter-Department Tech Quiz & Networking Night on 21st June!{" "}
         <a href="/events">Know more →</a>
-      </div>
+      </div> */}
 
       {/* ------------------ INFO CARDS ------------------ */}
       <div className={styles.cardContainer}>
