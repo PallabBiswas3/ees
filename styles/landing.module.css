@@ -1,148 +1,98 @@
 .container {
   min-height: 100vh;
-  background-color: #f9fafb;
+  background: #f9fafb;
   color: #111827;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  align-items: center;
-  justify-content: center;
+  display: flex;
+  flex-direction: column;
 }
 
-.header {
-  background-color: #1e3a8a;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-.heroImage {
+.heroSection {
   position: relative;
   width: 100%;
-  height: 90vh; /* Adjust height as needed */
+  height: 80vh;
+  min-height: 400px;
   overflow: hidden;
 }
 
-.centeredText {
+.heroImage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.heroOverlay {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  background: rgba(13, 2, 80, 0.55);
+  padding: 2rem 3rem;
+  border-radius: 1.5rem;
   text-align: center;
-  color: #ffffff;
-  padding: 1rem;
-  background: rgba(0, 0, 0, 0.4); /* optional for better text contrast */
-  border-radius: 1rem;
+  color: #fff;
+  box-shadow: 0 8px 32px rgba(74, 0, 224, 0.08);
 }
 
-.heading {
-  font-size: 4.5rem;
-  font-weight: bold;
-  margin: 0;
-  animation: slideInFromLeft 1.5s ease-out forwards;
-}
-
-.subheading {
-  font-size: 2.25rem;
-  margin-top: 0.5rem;
-  animation: slideInFromRight 1.5s ease-out forwards;
-  animation-delay: 0.3s;
-}
-
-
-@keyframes slideInFromLeft {
-  0% {
-    opacity: 0;
-    transform: translateX(-100%);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInFromRight {
-  0% {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.aboutSection {
-  padding: 4rem 1rem;
-  background: #eff6ff;
-  text-align: center;
-}
-
-.aboutSection h2 {
-  font-size: 2.25rem;
-  font-weight: bold;
+.heroTitle {
+  font-size: 3rem;
+  font-weight: 700;
   margin-bottom: 1rem;
+  letter-spacing: 1px;
+}
+
+.heroSubtitle {
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.aboutSection, .eventsSection, .infoCardsSection {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.aboutSection h2, .eventsSection h2 {
+  font-size: 2rem;
   color: #1e3a8a;
+  margin-bottom: 1rem;
 }
 
 .aboutSection p {
-  max-width: 720px;
-  margin: auto;
-  font-size: 1.125rem;
-  line-height: 1.75;
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.1rem;
   color: #374151;
-}
-
-.eventsSection {
-  padding: 3rem 50px;
-  text-align: center;
-  background-color: #f1f5f9;
-}
-
-.eventsSection h2 {
-  font-size: 2rem;
-  color: #1e3a8a;
-  margin-bottom: 1.5rem;
-}
-
-.announcementBar {
-  background-color: #1e40af;
-  padding: 0.75rem 1rem;
-  font-weight: 500;
-  color: #f1f5f9;
-  text-align: center;
-}
-
-.announcementBar a {
-  color: #93c5fd;
-  text-decoration: underline;
 }
 
 .cardContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.5rem;
-  max-width: 64rem;
-  margin: 3rem auto;
-  padding: 0 1rem;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .card {
-  background-color: white;
+  background: linear-gradient(135deg, #e3e9f7 60%, #f9fafb 100%);
   border-radius: 1rem;
-  padding: 2rem;
+  padding: 2rem 1.5rem;
   font-weight: 600;
   color: #1e3a8a;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 16px rgba(74, 0, 224, 0.07);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(74, 0, 224, 0.13);
 }
 
 .footer {
-  background-color: #1e3a8a;
+  background: #1e3a8a;
   padding: 2rem 1rem;
-  color: white;
+  color: #fff;
   text-align: center;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 .footer a {
@@ -156,10 +106,14 @@
   text-decoration: underline;
 }
 
-/* Combined Media Query */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+  .heroOverlay {
+    padding: 1.2rem 1rem;
+  }
+  .heroTitle {
+    font-size: 2.1rem;
+  }
   .cardContainer {
     grid-template-columns: 1fr;
   }
-
 }
