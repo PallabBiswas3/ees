@@ -1,4 +1,4 @@
-.sliderContainer {
+.landing-sliderContainer {
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
@@ -6,11 +6,11 @@
   background: transparent;
 }
 
-.card {
+.landing-card {
   background: #fff;
   border-radius: 1rem;
   padding: 1.5rem 1.2rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -18,34 +18,34 @@
   transition: transform 0.25s;
 }
 
-.card:hover {
+.landing-card:hover {
   transform: translateY(-5px) scale(1.03);
 }
 
-.title {
+.landing-title {
   font-size: 1.15rem;
   font-weight: 600;
   color: #1a237e;
   margin-bottom: 0.5rem;
 }
 
-.desc {
+.landing-desc {
   font-size: 0.98rem;
   color: #424242;
   line-height: 1.5;
 }
 
 @media (max-width: 768px) {
-  .sliderContainer {
+  .landing-sliderContainer {
     padding: 0.5rem 0;
   }
-  .card {
+  .landing-card {
     padding: 1rem 0.7rem;
   }
-  .title {
+  .landing-title {
     font-size: 1rem;
   }
-  .desc {
+  .landing-desc {
     font-size: 0.9rem;
   }
 }

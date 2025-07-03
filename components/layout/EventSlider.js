@@ -34,7 +34,7 @@ const events = [
 
 export default function EventSlider() {
   return (
-    <div className={styles.sliderContainer}>
+    <div className={styles["landing-sliderContainer"]}>
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         loop
@@ -48,9 +48,9 @@ export default function EventSlider() {
         }}
       >
         {events.map((event, idx) => (
-          <SwiperSlide key={idx} className={styles.card}>
-            <h3 className={styles.title}>{event.title}</h3>
-            <p className={styles.desc}>{event.desc}</p>
+          <SwiperSlide key={idx} className={styles["landing-card"]}>
+            <h3 className={styles["landing-title"]}>{event.title}</h3>
+            <p className={styles["landing-desc"]}>{event.desc}</p>
           </SwiperSlide>
         ))}
       </Swiper>
