@@ -1,0 +1,111 @@
+.memberCard {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0d0250e6 60%, #4a00e0cc 100%);
+  box-shadow: 0 8px 24px rgba(74, 0, 224, 0.09), 0 1.5px 3px #0001;
+  padding: 28px 20px 20px 20px;
+  text-align: center;
+  width: 260px;
+  transition: transform 0.25s, box-shadow 0.25s;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.memberCard::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle at 60% 40%, #8e2de2 0%, transparent 80%);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.memberCard:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 16px 40px rgba(74, 0, 224, 0.14), 0 2px 6px #0002;
+}
+
+.memberCardContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.badgeRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.teamBadge {
+  font-size: 1.05rem;
+  color: #fff;
+  background: rgba(74, 0, 224, 0.28);
+  padding: 4px 12px 4px 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background 0.2s;
+}
+.teamBadge:hover {
+  background: #4a00e0;
+}
+
+.memberCardName {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #e0e0ff;
+  text-shadow: 0 0 6px #4a00e080;
+}
+
+.memberCardPosition {
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: #b0aaff;
+  margin-bottom: 6px;
+}
+
+.memberCardBio {
+  font-size: 0.98rem;
+  color: #e0e0e0;
+  margin-bottom: 10px;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.icon {
+  font-size: 1.7rem;
+  color: #b0aaffcc;
+  transition: color 0.22s, transform 0.22s;
+}
+
+.icon:hover {
+  color: #8e2de2;
+  transform: scale(1.18);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .memberCard {
+    width: 90vw;
+    min-width: 0;
+    padding: 22px 6vw 16px 6vw;
+  }
+}
