@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import MemberCards from "../components/member-cards.js";
+import Navbar from "../components/layout/Navbar";
 import style from "../styles/members.module.css";
 import { fetchMembersData, categorizeMembers } from "../utils/fetch-members-data.js"; 
 import Head from "next/head.js";
@@ -25,6 +26,7 @@ export default function Members (){
       <Head>
         <title>Members</title>
       </Head>
+      <Navbar />
       {loading ? (
         <p className={style.loadingtext}>Loading Members...</p>
       ) : (

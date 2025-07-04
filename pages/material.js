@@ -2,6 +2,7 @@
 import React from "react";
 import Head from "next/head";
 import MaterialCard from "../components/material-card";
+import Navbar from "../components/layout/Navbar";
 import styles from "../styles/material.module.css";
 import materials from "../utils/material.json";
 
@@ -11,7 +12,7 @@ export default function Material() {
       <Head>
         <title>Study Material</title>
       </Head>
-
+      <Navbar />
       <h1 className={styles.material_heading}>Study Resources by Year</h1>
       <h2 className={styles.material_subheading}>
         Explore curated apps, books, and websites to excel in Electrical Engineering.
