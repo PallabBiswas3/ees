@@ -1,0 +1,27 @@
+"use client";
+import React from "react";
+import Head from "next/head";
+import MaterialCard from "../components/material-card";
+import styles from "../styles/material.module.css";
+import materials from "../utils/material.json";
+
+export default function Material() {
+  return (
+    <div className={styles.material}>
+      <Head>
+        <title>Study Material</title>
+      </Head>
+
+      <h1 className={styles.material_heading}>Study Resources by Year</h1>
+      <h2 className={styles.material_subheading}>
+        Explore curated apps, books, and websites to excel in Electrical Engineering.
+      </h2>
+
+      <div className={styles.cards_grid}>
+        {materials.map((item, index) => (
+          <MaterialCard key={index} {...item} />
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "title": "First Year Resources",
+    "image": "https://media.giphy.com/media/10SvWCbt1ytWCc/giphy.gif",
+    "link": "/material/first"
+  },
+  {
+    "title": "Second Year Resources",
+    "image": "https://media.giphy.com/media/LwIyvaNcnzsD6/giphy.gif",
+    "link": "/material/second"
+  },
+  {
+    "title": "Third Year Resources",
+    "image": "https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif",
+    "link": "/material/third"
+  },
+  {
+    "title": "Fourth Year Resources",
+    "image": "https://media.giphy.com/media/xT0xekzFNtKO1z1Kfu/giphy.gif",
+    "link": "/material/fourth"
+  }
+]

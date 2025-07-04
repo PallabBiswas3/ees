@@ -1,0 +1,37 @@
+.card {
+  background: linear-gradient(to bottom, #1a1a1a, #2a2a2a);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+}
+
+.imageWrapper {
+  height: 200px;
+  overflow: hidden;
+}
+
+.imageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.title {
+  padding: 20px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-align: center;
+  background-color: #1c1c1c;
+  color: #ffffff;
+}
