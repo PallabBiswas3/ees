@@ -1,6 +1,6 @@
 import Head from "next/head";
 import Image from "next/image";
-import styles from "../../styles/ThirdYear.module.css";
+import styles from "../../styles/Year.module.css";
 
 export async function getServerSideProps(context) {
   const { year } = context.params;
