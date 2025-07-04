@@ -1,0 +1,94 @@
+[
+  {
+    "id": 1,
+    "eventName": "Tech Innovation Summit 2025",
+    "eventInfo": {
+      "date": "July 15, 2025",
+      "location": "Silicon Valley Convention Center",
+      "time": "9:00 AM - 6:00 PM"
+    },
+    "category": "Technology",
+    "attendees": 500,
+    "featured": true,
+    "posterImage": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=400&fit=crop",
+    "details": "Join industry leaders and innovators for a day of cutting-edge technology discussions, networking, and breakthrough announcements. This summit brings together the brightest minds in tech to explore the future of AI, quantum computing, and sustainable solutions.",
+    "activities": [
+      "Keynote speeches from tech CEOs",
+      "AI and Machine Learning workshops",
+      "Startup pitch competitions"
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=300&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=300&h=200&fit=crop"
+    ]
+  },
+  {
+    "id": 2,
+    "eventName": "Creative Arts Festival",
+    "eventInfo": {
+      "date": "August 8-10, 2025",
+      "location": "Downtown Arts District",
+      "time": "10:00 AM - 10:00 PM"
+    },
+    "category": "Arts",
+    "attendees": 1200,
+    "featured": false,
+    "posterImage": "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=600&h=400&fit=crop",
+    "details": "A three-day celebration of visual arts, music, and performance featuring local and international artists. Experience live painting, sculpture exhibitions, and musical performances.",
+    "activities": [
+      "Live painting demonstrations",
+      "Sculpture garden tours",
+      "Musical performances on 3 stages"
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1515827148309-27a34d617a4d?w=300&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop"
+    ]
+  },
+  {
+    "id": 3,
+    "eventName": "Global Food & Wine Expo",
+    "eventInfo": {
+      "date": "September 22-24, 2025",
+      "location": "International Exhibition Center",
+      "time": "12:00 PM - 9:00 PM"
+    },
+    "category": "Food & Beverage",
+    "attendees": 800,
+    "featured": true,
+    "posterImage": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop",
+    "details": "Indulge in a culinary journey featuring world-renowned chefs, sommelier-led wine tastings, and exotic cuisines from around the globe.",
+    "activities": [
+      "Celebrity chef cooking demos",
+      "Wine and spirits tasting",
+      "International cuisine pavilions"
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=300&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=300&h=200&fit=crop"
+    ]
+  },
+  {
+    "id": 4,
+    "eventName": "Wellness & Mindfulness Retreat",
+    "eventInfo": {
+      "date": "October 5-7, 2025",
+      "location": "Mountain View Resort",
+      "time": "7:00 AM - 8:00 PM"
+    },
+    "category": "Health & Wellness",
+    "attendees": 300,
+    "featured": false,
+    "posterImage": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=400&fit=crop",
+    "details": "Escape to nature for a transformative wellness experience featuring yoga sessions, meditation workshops, and holistic healing practices.",
+    "activities": [
+      "Morning yoga and meditation",
+      "Holistic healing workshops",
+      "Nature hiking and forest bathing"
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=300&h=200&fit=crop",
+      "https://images.unsplash.com/photo-1545389336-cf090694435e?w=300&h=200&fit=crop"
+    ]
+  }
+]

@@ -1,0 +1,188 @@
+/* === GLOBAL PAGE BACKGROUND AND FONT === */
+html, body {
+  background: #000;
+  color: #ccc;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+/* === Transparent event page container === */
+.events-page {
+  background: transparent;
+  padding: 2rem;
+}
+
+/* === Event Detail matches cards exactly === */
+.event-detail {
+  background: rgba(80, 80, 80, 0.5);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 1rem;
+  backdrop-filter: blur(5px);
+}
+
+/* === Event Card Styles === */
+.event-card {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(80, 80, 80, 0.5);
+  backdrop-filter: blur(5px);
+  border-radius: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.event-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 30px rgba(200, 200, 200, 0.3);
+}
+
+/* Image and category tag */
+.event-card-image-wrapper {
+  position: relative;
+}
+
+.event-card-image {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.event-card-category {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #00FFFF;
+  color: black;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* Card content */
+.event-card-content {
+  padding: 1rem;
+}
+
+.event-card-title {
+  font-size: 1.4rem;
+  color: #FFD700;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.event-card-info {
+  margin: 0.5rem 0;
+  color: #ccc;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.event-card-description {
+  color: #ccc;
+}
+
+.event-card-action {
+  color: #FFD700;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 1rem;
+  justify-content: center;
+}
+
+/* === BACK BUTTON fixed absolute top-left === */
+.event-back-button {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  background: #333;
+  color: #FFD700;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius:  0.5rem ;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+  z-index: 10000;
+}
+
+.event-back-button:hover {
+  background: #FFD700;
+  color: #000;
+}
+
+/* === Event Detail Styles === */
+.event-detail-title {
+  font-size: 2.2rem;
+  color: #FFD700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.event-detail-info {
+  text-align: center;
+}
+
+.event-detail-info div {
+  margin: 0.5rem 0;
+  color: #ccc;
+}
+
+/* Poster image centered */
+.event-detail-poster {
+  width: 100%;
+  max-width: 600px;
+  margin: 2rem auto;
+  border-radius: 10px;
+  display: block;
+}
+
+/* Section headings center aligned */
+.event-detail-section h2 {
+  color: #FFD700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Text under details & activities left aligned */
+.event-detail-section p,
+.event-detail-section li {
+  text-align: left;
+  color: #ccc;
+}
+
+/* Gallery centered thumbnails */
+.event-detail-gallery {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.event-detail-gallery-img {
+  width: 30%;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.event-detail-gallery-img:hover {
+  transform: scale(1.05);
+}
+
+/* === Page Title center aligned === */
+.events-page-title {
+  font-size: 2.5rem;
+  color: #FFD700;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* === Vertical list layout === */
+.events-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
