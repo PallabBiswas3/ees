@@ -32,16 +32,13 @@ const Navbar = () => {
           <a href="/">Home</a>
         </li>
         <li className={styles.navItem}>
-          <a href="/study-material">Study Material</a>
+          <a href="/material">Study Material</a>
         </li>
         <li className={styles.navItem}>
-          <a href="/members">Members</a>
+          <a href="/our-members">Members</a>
         </li>
         <li className={styles.navItem}>
-          <a href="/events">Events</a>
-        </li>
-        <li className={styles.navItem}>
-          <a href="/contact">Contact</a>
+          <a href="/Events/EventList">Events</a>
         </li>
       </ul>
     </header>
