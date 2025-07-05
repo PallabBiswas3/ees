@@ -1,0 +1,111 @@
+:root {
+  --primary: #1e3a8a;
+  --secondary: #4a00e0;
+  --accent: #ffd700;
+  --bg-dark: #181f2a;
+  --card-bg: #232946;
+  --text-main: #eaeaea;
+  --text-muted: #b8b8b8;
+  --card-radius: 1.2rem;
+  --shadow: 0 4px 16px rgba(74, 0, 224, 0.12);
+  --shadow-hover: 0 8px 32px rgba(74, 0, 224, 0.18);
+  --font-main: 'Segoe UI', 'Poppins', 'Inter', Arial, sans-serif;
+}
+
+.eventsPage {
+  background: var(--bg-dark);
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+.eventsPageTitle {
+  font-size: 2.5rem;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.eventsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.event-card,
+.event-detail {
+  background: var(--card-bg);
+  color: var(--text-main);
+  box-shadow: var(--shadow);
+  border-radius: var(--card-radius);
+  margin: 0 auto;
+  padding: 2rem;
+  max-width: 600px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.event-card:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-hover);
+  cursor: pointer;
+}
+
+.event-card-title,
+.event-detail-title {
+  font-size: 1.4rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.event-card-info,
+.event-detail-info {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-align: center;
+  margin: 0.5rem 0;
+}
+
+.event-card-category {
+  background: var(--accent);
+  color: var(--primary);
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+
+.event-card-description {
+  color: var(--text-main);
+}
+
+.event-card-action {
+  color: var(--accent);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 1rem;
+  justify-content: center;
+}
+
+.event-card-image-wrapper {
+  position: relative;
+}
+
+.event-card-image,
+.event-detail-poster {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+@media (max-width: 600px) {
+  .event-card,
+  .event-detail {
+    padding: 1rem;
+    max-width: 98vw;
+  }
+}

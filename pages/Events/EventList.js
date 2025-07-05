@@ -3,14 +3,14 @@ import Link from 'next/link';
 import eventData from '../../public/data/eventData.json';
 import Navbar from "../../components/layout/Navbar";
 import EventCard from '../../components/Events/EventCard';
-import '../../styles/Events/Event.css';
+import styles from '../../styles/Event.module.css';
 
 export default function EventList() {
   return (
-    <div className="events-page">
+    <div className={styles.eventsPage}>
       <Navbar />
-      <h1 className="events-page-title">Discover Amazing Events</h1>
-      <div className="events-grid">
+      <h1 className={styles.eventsPageTitle}>Discover Amazing Events</h1>
+      <div className={styles.eventsGrid}>
         {eventData.map(event => (
           <Link
             key={event.id}

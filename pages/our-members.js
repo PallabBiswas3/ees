@@ -2,10 +2,10 @@ import React, { useEffect, useState } from "react";
 import MemberCards from "../components/member-cards.js";
 import Navbar from "../components/layout/Navbar";
 import style from "../styles/members.module.css";
-import { fetchMembersData, categorizeMembers } from "../utils/fetch-members-data.js"; 
+import { fetchMembersData, categorizeMembers } from "../utils/fetch-members-data.js";
 import Head from "next/head.js";
 
-export default function Members (){
+export default function Members() {
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -15,11 +15,10 @@ export default function Members (){
       setMembers(fetchedMembers);
       setLoading(false);
     };
-
     loadMembers();
   }, []);
 
-  const categorizedMembers = categorizeMembers(members); 
+  const categorizedMembers = categorizeMembers(members);
 
   return (
     <div className={style.memberpage}>
@@ -46,4 +45,3 @@ export default function Members (){
     </div>
   );
 }
-

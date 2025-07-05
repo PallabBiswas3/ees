@@ -1,31 +1,45 @@
+:root {
+  --primary: #1e3a8a;
+  --secondary: #4a00e0;
+  --accent: #ffd700;
+  --bg-dark: #181f2a;
+  --card-bg: #232946;
+  --text-main: #eaeaea;
+  --text-muted: #b8b8b8;
+  --card-radius: 1.2rem;
+  --shadow: 0 4px 16px rgba(74, 0, 224, 0.12);
+  --shadow-hover: 0 8px 32px rgba(74, 0, 224, 0.18);
+  --font-main: 'Segoe UI', 'Poppins', 'Inter', Arial, sans-serif;
+}
+
 .material {
-  padding: 2rem;
-  background: linear-gradient(to right, #f0f4ff, #e0f7fa);
-  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  padding: 2.5rem 1rem;
+  background: var(--bg-dark);
+  font-family: var(--font-main);
   min-height: 100vh;
-  
-  color: #e5e5e5;
+  color: var(--text-main);
   text-align: center;
 }
 
 .material_heading {
-  font-size: 3rem;
+  font-size: 2.3rem;
   margin-bottom: 0.5rem;
-  color: #ffcc00;
+  color: var(--accent);
   font-weight: 700;
+  letter-spacing: 1px;
 }
 
 .material_subheading {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 300;
-  color: #bbbbbb;
+  color: var(--text-muted);
   max-width: 700px;
-  margin: 0 auto 40px;
+  margin: 0 auto 38px;
 }
 
 .cards_grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 30px;
-  padding: 0 20px;
+  padding: 0 10px;
 }

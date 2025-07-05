@@ -1,92 +1,88 @@
-/* === GLOBAL PAGE BACKGROUND AND FONT === */
-html, body {
-  background: #000;
-  color: #ccc;
-  margin: 0;
-  padding: 0;
-  font-family: sans-serif;
+:root {
+  --primary: #1e3a8a;
+  --secondary: #4a00e0;
+  --accent: #ffd700;
+  --bg-dark: #181f2a;
+  --card-bg: #232946;
+  --text-main: #eaeaea;
+  --text-muted: #b8b8b8;
+  --card-radius: 1.2rem;
+  --shadow: 0 4px 16px rgba(74, 0, 224, 0.12);
+  --shadow-hover: 0 8px 32px rgba(74, 0, 224, 0.18);
+  --font-main: 'Segoe UI', 'Poppins', 'Inter', Arial, sans-serif;
 }
 
-/* === Transparent event page container === */
-.events-page {
-  background: transparent;
+.eventsPage {
+  background: var(--bg-dark);
   padding: 2rem;
+  min-height: 100vh;
 }
 
-/* === Event Detail matches cards exactly === */
+.eventsPageTitle {
+  font-size: 2.5rem;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.eventsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.event-card,
 .event-detail {
-  background: rgba(80, 80, 80, 0.5);
-  max-width: 800px;
+  background: var(--card-bg);
+  color: var(--text-main);
+  box-shadow: var(--shadow);
+  border-radius: var(--card-radius);
   margin: 0 auto;
   padding: 2rem;
-  border-radius: 1rem;
-  backdrop-filter: blur(5px);
-}
-
-/* === Event Card Styles === */
-.event-card {
-  width: 100%;
   max-width: 600px;
-  margin: 0 auto;
-  background: rgba(80, 80, 80, 0.5);
-  backdrop-filter: blur(5px);
-  border-radius: 1rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .event-card:hover {
   transform: scale(1.05);
-  box-shadow: 0 20px 30px rgba(200, 200, 200, 0.3);
+  box-shadow: var(--shadow-hover);
+  cursor: pointer;
 }
 
-/* Image and category tag */
-.event-card-image-wrapper {
-  position: relative;
-}
-
-.event-card-image {
-  width: 100%;
-  border-radius: 10px;
-}
-
-.event-card-category {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  background: #00FFFF;
-  color: black;
-  padding: 0.2rem 0.6rem;
-  border-radius: 0.5rem;
-  font-size: 0.9rem;
-  font-weight: bold;
-}
-
-/* Card content */
-.event-card-content {
-  padding: 1rem;
-}
-
-.event-card-title {
+.event-card-title,
+.event-detail-title {
   font-size: 1.4rem;
-  color: #FFD700;
+  color: var(--accent);
   margin-bottom: 0.5rem;
   text-align: center;
 }
 
-.event-card-info {
-  margin: 0.5rem 0;
-  color: #ccc;
+.event-card-info,
+.event-detail-info {
+  color: var(--text-muted);
   font-size: 0.95rem;
   text-align: center;
+  margin: 0.5rem 0;
+}
+
+.event-card-category {
+  background: var(--accent);
+  color: var(--primary);
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  position: absolute;
+  top: 8px;
+  left: 8px;
 }
 
 .event-card-description {
-  color: #ccc;
+  color: var(--text-main);
 }
 
 .event-card-action {
-  color: #FFD700;
+  color: var(--accent);
   display: flex;
   gap: 0.5rem;
   align-items: center;
@@ -94,95 +90,22 @@ html, body {
   justify-content: center;
 }
 
-/* === BACK BUTTON fixed absolute top-left === */
-.event-back-button {
-  position: fixed;
-  top: 0.5rem;
-  left: 0.5rem;
-  background: #333;
-  color: #FFD700;
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius:  0.5rem ;
-  cursor: pointer;
-  transition: background 0.3s ease, color 0.3s ease;
-  z-index: 10000;
+.event-card-image-wrapper {
+  position: relative;
 }
 
-.event-back-button:hover {
-  background: #FFD700;
-  color: #000;
-}
-
-/* === Event Detail Styles === */
-.event-detail-title {
-  font-size: 2.2rem;
-  color: #FFD700;
-  margin-bottom: 1rem;
-  text-align: center;
-}
-
-.event-detail-info {
-  text-align: center;
-}
-
-.event-detail-info div {
-  margin: 0.5rem 0;
-  color: #ccc;
-}
-
-/* Poster image centered */
+.event-card-image,
 .event-detail-poster {
   width: 100%;
-  max-width: 600px;
-  margin: 2rem auto;
   border-radius: 10px;
   display: block;
+  margin: 0 auto 1rem;
 }
 
-/* Section headings center aligned */
-.event-detail-section h2 {
-  color: #FFD700;
-  margin-bottom: 1rem;
-  text-align: center;
-}
-
-/* Text under details & activities left aligned */
-.event-detail-section p,
-.event-detail-section li {
-  text-align: left;
-  color: #ccc;
-}
-
-/* Gallery centered thumbnails */
-.event-detail-gallery {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.event-detail-gallery-img {
-  width: 30%;
-  border-radius: 8px;
-  transition: transform 0.3s ease;
-}
-
-.event-detail-gallery-img:hover {
-  transform: scale(1.05);
-}
-
-/* === Page Title center aligned === */
-.events-page-title {
-  font-size: 2.5rem;
-  color: #FFD700;
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-/* === Vertical list layout === */
-.events-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+@media (max-width: 600px) {
+  .event-card,
+  .event-detail {
+    padding: 1rem;
+    max-width: 98vw;
+  }
 }

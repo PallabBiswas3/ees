@@ -2,7 +2,7 @@ import React from 'react';
 import { useRouter } from 'next/router';
 import eventData from '../../public/data/eventData.json';
 import EventDetail from '../../components/Events/EventDetail';
-import '../../styles/Events/Event.css';
+import styles from '../../styles/Event.module.css';
 
 export default function EventPage() {
   const router = useRouter();

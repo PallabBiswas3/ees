@@ -1,52 +1,63 @@
-/* General Page Styling */
+:root {
+  --primary: #1e3a8a;
+  --secondary: #4a00e0;
+  --accent: #ffd700;
+  --bg-dark: #181f2a;
+  --card-bg: #232946;
+  --text-main: #eaeaea;
+  --text-muted: #b8b8b8;
+  --card-radius: 1.2rem;
+  --shadow: 0 4px 16px rgba(74, 0, 224, 0.12);
+  --shadow-hover: 0 8px 32px rgba(74, 0, 224, 0.18);
+  --font-main: 'Segoe UI', 'Poppins', 'Inter', Arial, sans-serif;
+}
+
 .memberpage {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px;
-  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-
-
+  padding: 32px 10px;
+  background: var(--bg-dark);
+  min-height: 100vh;
 }
 
-/* Section Styling */
 .heads {
   width: 100%;
   max-width: 1200px;
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 48px;
 }
 
 .heads h1 {
-  font-size: 28px;
+  font-size: 2rem;
   font-weight: bold;
-  color: #dbd8d8;
-  margin-bottom: 20px;
+  color: var(--accent);
+  margin-bottom: 24px;
   text-transform: uppercase;
-  border-bottom: 2px solid #007bff;
+  border-bottom: 2px solid var(--secondary);
   display: inline-block;
-  padding-bottom: 5px;
+  padding-bottom: 8px;
+  letter-spacing: 1.5px;
 }
 
-/* Member Cards Container */
-.heads > div {
+.memberlist {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 40px;
+  gap: 36px;
   padding: 10px;
 }
 
-/* Member Card Styling */
+.loadingtext {
+  color: var(--accent);
+  font-size: 1.2rem;
+  margin-top: 40px;
+}
 
-/* Responsive Design */
-@media (max-width: 300px) {
-  .heads > div {
+@media (max-width: 600px) {
+  .memberlist {
     flex-direction: column;
     align-items: center;
-  }
-  
-  .memberCard {
-    width: 90%;
+    gap: 22px;
   }
 }

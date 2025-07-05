@@ -1,26 +1,43 @@
+:root {
+  --primary: #1e3a8a;
+  --secondary: #4a00e0;
+  --accent: #ffd700;
+  --bg-dark: #181f2a;
+  --card-bg: #232946;
+  --text-main: #eaeaea;
+  --text-muted: #b8b8b8;
+  --card-radius: 1.2rem;
+  --shadow: 0 4px 16px rgba(74, 0, 224, 0.12);
+  --shadow-hover: 0 8px 32px rgba(74, 0, 224, 0.18);
+  --font-main: 'Segoe UI', 'Poppins', 'Inter', Arial, sans-serif;
+}
+
 .container {
-  padding: 2rem;
-  background: linear-gradient(to right, #f0f4ff, #e0f7fa);
-  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  padding: 2.5rem 1rem;
+  background: var(--bg-dark);
+  font-family: var(--font-main);
   min-height: 100vh;
-  color: #1f2937;
+  color: var(--text-main);
   text-align: center;
 }
 
 .heading {
-  font-size: 2.5rem;
+  font-size: 2.3rem;
   font-weight: 700;
   margin-bottom: 2.5rem;
-  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+  background: linear-gradient(90deg, var(--accent), var(--secondary));
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  letter-spacing: 1.5px;
 }
 
 .subheading {
-  font-size: 1.75rem;
-  margin: 2rem 0 1rem;
-  color: #334155;
+  font-size: 1.4rem;
+  margin: 2.5rem 0 1.2rem;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 1px;
 }
 
 .cardGrid {
@@ -28,44 +45,68 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 2rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .card {
-  background-color: #ffffff;
-  border-radius: 1rem;
-  padding: 1.5rem;
-  width: 260px;
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  padding: 2rem 1.2rem 1.5rem 1.2rem;
+  width: 270px;
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s, border 0.2s;
   border: 2px solid transparent;
+  color: var(--text-main);
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
-  border-color: #06b6d4;
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
 }
 
 .card h2,
 .card h3 {
-  font-size: 1.3rem;
-  color: #1e293b;
+  font-size: 1.18rem;
+  color: var(--accent);
   margin: 1rem 0 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
 .card p {
-  font-size: 0.95rem;
-  color: #475569;
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
 }
 
-.appImages {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2rem;
-  margin-top: 1.5rem;
+.card img,
+.card :global(img) {
+  border-radius: 0.7rem;
+  background: #fff;
+  margin-bottom: 0.7rem;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
+}
+
+@media (max-width: 900px) {
+  .cardGrid {
+    gap: 1.2rem;
+  }
+  .card {
+    width: 90vw;
+    max-width: 340px;
+    padding: 1.2rem 0.7rem 1rem 0.7rem;
+  }
+  .heading {
+    font-size: 1.5rem;
+  }
+  .subheading {
+    font-size: 1.1rem;
+  }
 }
