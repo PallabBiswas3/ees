@@ -7,32 +7,39 @@
 }
 
 .landing-card {
-  background: #fff;
-  border-radius: 1rem;
-  padding: 1.5rem 1.2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  /* Gradient background for vibrancy */
+  background: linear-gradient(135deg, #e0e7ff 0%, #ede7f6 100%);
+  border-radius: 1.2rem;
+  padding: 1.7rem 1.3rem;
+  box-shadow: 0 6px 18px rgba(32, 0, 103, 0.10);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 180px;
-  transition: transform 0.25s;
+  min-height: 190px;
+  transition: transform 0.22s, box-shadow 0.22s;
+  border: 1.5px solid #b39ddb;
 }
 
 .landing-card:hover {
-  transform: translateY(-5px) scale(1.03);
+  transform: translateY(-7px) scale(1.04);
+  box-shadow: 0 12px 32px rgba(74, 0, 224, 0.13);
+  border-color: #7c4dff;
 }
 
 .landing-title {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: #1a237e;
+  font-size: 1.19rem;
+  font-weight: 700;
+  color: #4a00e0;
   margin-bottom: 0.5rem;
+  letter-spacing: 0.2px;
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
 }
 
 .landing-desc {
-  font-size: 0.98rem;
-  color: #424242;
-  line-height: 1.5;
+  font-size: 1.01rem;
+  color: #232946;
+  line-height: 1.6;
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
 }
 
 @media (max-width: 768px) {
@@ -40,12 +47,12 @@
     padding: 0.5rem 0;
   }
   .landing-card {
-    padding: 1rem 0.7rem;
+    padding: 1.1rem 0.8rem;
   }
   .landing-title {
-    font-size: 1rem;
+    font-size: 1.05rem;
   }
   .landing-desc {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
   }
 }

@@ -7,30 +7,31 @@ import styles from "../../styles/Slider.module.css";
 
 const events = [
   {
-    title: "Tech Talk Series",
-    desc: "Dive into innovation with sessions on deep learning, robotics, smart grids, and more.",
+    title: "DeepTech Dialogues",
+    desc: "Unravel tomorrow’s tech—AI, robotics, and smart grids—through expert-led conversations and live demos.",
   },
   {
-    title: "Annual Symposium",
-    desc: "Celebrate student innovation with demos, tech talks, and future-focused discussions.",
+    title: "Innovation Carnival",
+    desc: "Showcase your creativity! Experience student projects, interactive tech exhibits, and visionary keynotes.",
   },
   {
-    title: "Hackathon 2.0",
-    desc: "Prototype creative solutions using microcontrollers, sensors, and AI under pressure.",
+    title: "CodeStorm Hackathon",
+    desc: "Team up, race the clock, and build smart solutions with microcontrollers, sensors, and real-world data.",
   },
   {
-    title: "Industrial Visit",
-    desc: "Explore real-world electrical systems and automation processes in corporate setups.",
+    title: "Industry Immersion",
+    desc: "Step inside advanced electrical plants and automation hubs. Learn from the pros, on site.",
   },
   {
-    title: "AI+EE Workshop",
-    desc: "Apply ML to electrical systems using Python, MATLAB, and embedded platforms.",
+    title: "AI Meets EE Bootcamp",
+    desc: "Master Python, MATLAB, and embedded platforms to bring machine learning to electrical engineering.",
   },
   {
-    title: "Freshers’ Orientation",
-    desc: "Intro for new students: research, electives, career paths, and mentoring programs.",
+    title: "Welcome Fiesta",
+    desc: "Kickstart your journey! Get mentorship, explore electives, and discover endless opportunities at EES.",
   },
 ];
+
 
 export default function EventSlider() {
   return (
