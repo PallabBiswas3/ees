@@ -13,12 +13,22 @@
 }
 
 .material {
-  padding: 2.5rem 1rem;
+  min-height: 100vh;
   background: var(--bg-dark);
   font-family: var(--font-main);
-  min-height: 100vh;
   color: var(--text-main);
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .material_heading {
@@ -27,6 +37,7 @@
   color: var(--accent);
   font-weight: 700;
   letter-spacing: 1px;
+  text-align: center;
 }
 
 .material_subheading {
@@ -35,11 +46,27 @@
   color: var(--text-muted);
   max-width: 700px;
   margin: 0 auto 38px;
+  text-align: center;
 }
 
 .cards_grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 30px;
+  width: 100%;
   padding: 0 10px;
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 900px) {
+  .content {
+    padding: 1.5rem 0.5rem;
+  }
+  .cards_grid {
+    gap: 18px;
+    padding: 0 2px;
+  }
+  .material_heading {
+    font-size: 1.5rem;
+  }
 }

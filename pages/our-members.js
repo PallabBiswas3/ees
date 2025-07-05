@@ -21,27 +21,30 @@ export default function Members() {
   const categorizedMembers = categorizeMembers(members);
 
   return (
-    <div className={style.memberpage}>
+    <>
       <Head>
         <title>Members</title>
       </Head>
+      {/* Navbar is now outside the main content container */}
       <Navbar />
-      {loading ? (
-        <p className={style.loadingtext}>Loading Members...</p>
-      ) : (
-        Object.entries(categorizedMembers).map(([category, members]) => (
-          <div className={style.heads} key={category}>
-            <h1>{category}</h1>
-            <div className={style.memberlist}>
-              {members.length > 0 ? (
-                members.map((member) => <MemberCards key={member._id} member={member} />)
-              ) : (
-                <p>No {category.toLowerCase()} available.</p>
-              )}
+      <div className={style.memberpage}>
+        {loading ? (
+          <p className={style.loadingtext}>Loading Members...</p>
+        ) : (
+          Object.entries(categorizedMembers).map(([category, members]) => (
+            <div className={style.heads} key={category}>
+              <h1>{category}</h1>
+              <div className={style.memberlist}>
+                {members.length > 0 ? (
+                  members.map((member) => <MemberCards key={member._id} member={member} />)
+                ) : (
+                  <p>No {category.toLowerCase()} available.</p>
+                )}
+              </div>
             </div>
-          </div>
-        ))
-      )}
-    </div>
+          ))
+        )}
+      </div>
+    </>
   );
 }

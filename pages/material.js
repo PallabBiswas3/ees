@@ -13,15 +13,17 @@ export default function Material() {
         <title>Study Material</title>
       </Head>
       <Navbar />
-      <h1 className={styles.material_heading}>Study Resources by Year</h1>
-      <h2 className={styles.material_subheading}>
-        Explore curated apps, books, and websites to excel in Electrical Engineering.
-      </h2>
-      <div className={styles.cards_grid}>
-        {materials.map((item, index) => (
-          <MaterialCard key={index} {...item} />
-        ))}
-      </div>
+      <main className={styles.content}>
+        <h1 className={styles.material_heading}>Study Resources by Year</h1>
+        <h2 className={styles.material_subheading}>
+          Explore curated apps, books, and websites to excel in Electrical Engineering.
+        </h2>
+        <div className={styles.cards_grid}>
+          {materials.map((item, index) => (
+            <MaterialCard key={index} {...item} />
+          ))}
+        </div>
+      </main>
     </div>
   );
 }

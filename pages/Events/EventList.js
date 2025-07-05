@@ -7,22 +7,24 @@ import styles from '../../styles/Event.module.css';
 
 export default function EventList() {
   return (
-    <div className={styles.eventsPage}>
+    <>
       <Navbar />
-      <h1 className={styles.eventsPageTitle}>Discover Amazing Events</h1>
-      <div className={styles.eventsGrid}>
-        {eventData.map(event => (
-          <Link
-            key={event.id}
-            href={`/Events/EventPage?id=${event.id}`}
-            style={{ textDecoration: 'none' }}
-          >
-            <div>
-              <EventCard event={event} />
-            </div>
-          </Link>
-        ))}
+      <div className={styles.eventsPage}>
+        <h1 className={styles.eventsPageTitle}>Discover Amazing Events</h1>
+        <div className={styles.eventsGrid}>
+          {eventData.map(event => (
+            <Link
+              key={event.id}
+              href={`/Events/EventPage?id=${event.id}`}
+              style={{ textDecoration: 'none' }}
+            >
+              <div>
+                <EventCard event={event} />
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
