@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Navbar from "../components/layout/Navbar";
 import EventSlider from "../components/layout/EventSlider";
 import styles from "../styles/landing.module.css";
@@ -10,15 +9,15 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className={styles.heroSection}>
-        <div className={styles.heroImage}>
-          <Image
-            src="/images/slide1.jpg"
-            alt="Hero Banner"
-            layout="fill"
-            objectFit="cover"
-            quality={90}
-            priority
-          />
+        <div
+          className={styles.heroImage}
+          style={{
+            background: "linear-gradient(135deg, rgba(30,58,138,0.6), rgba(74,0,224,0.5))",
+            backgroundImage: `linear-gradient(135deg, rgba(30,58,138,0.6), rgba(74,0,224,0.5)), url(/next.svg)`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
           <div className={styles.heroOverlay}>
             <h1 className={styles.heroTitle}>Innovate Inspire Illuminate</h1>
             <p className={styles.heroSubtitle}>
@@ -57,19 +56,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className={styles.footer}>
-        <div>
-          Contact: <a href="mailto:eesociety@iitkgp.ac.in">eesociety@iitkgp.ac.in</a>
-        </div>
-        <div>
-          Follow us:
-          <a href="https://www.instagram.com/ees.iitkgp/">Instagram</a> |{" "}
-          <a href="https://www.linkedin.com/company/eesiitkgp/">LinkedIn</a> |{" "}
-          <a href="https://www.facebook.com/eesociety.iitkgp">Facebook</a>
-        </div>
-        <div>&copy; 2025 EES, IIT Kharagpur. All rights reserved.</div>
-      </footer>
+      {/* Footer is rendered globally via _app.js */}
     </div>
   );
 }

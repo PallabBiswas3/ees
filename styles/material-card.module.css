@@ -1,23 +1,22 @@
 .card {
-  background: linear-gradient(to bottom, #1a1a1a, #2a2a2a);
+  background: var(--card-bg, #1e1e24);
   border-radius: 16px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.22);
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /* No transitions for a static feel */
   text-decoration: none;
   color: inherit;
   display: flex;
   flex-direction: column;
+  border: 1px solid var(--secondary, rgba(124, 77, 255, 0.25));
 }
 
-.card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
-}
+/* Removed hover animations for a static design */
 
 .imageWrapper {
-  height: 200px;
+  position: relative;
   overflow: hidden;
+  aspect-ratio: 16 / 9;
 }
 
 .imageWrapper img {
@@ -27,11 +26,41 @@
   display: block;
 }
 
+/* Removed overlay for a flatter static look */
+
 .title {
-  padding: 20px;
+  padding: 16px 16px 8px;
   font-size: 1.1rem;
-  font-weight: 500;
+  font-weight: 600;
   text-align: center;
-  background-color: #1c1c1c;
-  color: #ffffff;
+  color: var(--text-main);
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 0 16px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.card:focus-visible {
+  outline: 2px solid #7c4dff;
+  outline-offset: 3px;
+}
+
+/* Category chip */
+.chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(124, 77, 255, 0.16);
+  color: var(--accent);
+  border: 1px solid rgba(124, 77, 255, 0.35);
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
 }

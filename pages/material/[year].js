@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Image from "next/image";
 import styles from "../../styles/Year.module.css";
+import Navbar from "../../components/layout/Navbar";
 
 export async function getServerSideProps(context) {
   const { year } = context.params;
@@ -23,6 +24,7 @@ export async function getServerSideProps(context) {
 export default function YearMaterial({ year, studyMaterials, apps }) {
   return (
     <div className={styles.container}>
+      <Navbar />
       <Head>
         <title>{year.toUpperCase()} Year Study Material</title>
       </Head>

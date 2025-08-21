@@ -14,9 +14,20 @@ export default function MemberCards({ member }) {
   const primaryTeam = member.team?.[0]?.toLowerCase() || "core";
   const accentColor = teamColors[primaryTeam] || "#4a00e0";
 
+  const initials = (member.name || "").split(" ").slice(0, 2).map(s => s[0]).join("").toUpperCase();
+
   return (
     <div className={styles.memberCard} style={{ borderTop: `6px solid ${accentColor}` }}>
       <div className={styles.memberCardContent}>
+        <div className={styles.avatar} aria-hidden={!!member.image}>
+          {member.image ? (
+            <img src={member.image} alt={`${member.name}'s avatar`} className={styles.avatarImg} loading="lazy" />
+          ) : (
+            <span className={styles.avatarInitials} aria-label={`${member.name} initials`}>
+              {initials}
+            </span>
+          )}
+        </div>
         <div className={styles.badgeRow}>
           {member.team?.map((teamName, index) => {
             const lowerCaseTeam = teamName.toLowerCase();
@@ -57,17 +68,17 @@ export default function MemberCards({ member }) {
 
         <div className={styles.socialIcons}>
           {member.twitter?.trim() && (
-            <a href={member.twitter} target="_blank" rel="noopener noreferrer" className={styles.icon}>
+            <a href={member.twitter} target="_blank" rel="noopener noreferrer" className={styles.icon} aria-label={`${member.name} on X/Twitter`}>
               <FaSquareXTwitter />
             </a>
           )}
           {member.instagram?.trim() && (
-            <a href={member.instagram} target="_blank" rel="noopener noreferrer" className={styles.icon}>
+            <a href={member.instagram} target="_blank" rel="noopener noreferrer" className={styles.icon} aria-label={`${member.name} on Instagram`}>
               <FaInstagram />
             </a>
           )}
           {member.linkedin?.trim() && (
-            <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className={styles.icon}>
+            <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className={styles.icon} aria-label={`${member.name} on LinkedIn`}>
               <FaLinkedin />
             </a>
           )}

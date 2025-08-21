@@ -1,8 +1,9 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import { Navigation, Pagination, Autoplay, Keyboard, A11y, EffectCoverflow } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import "swiper/css/effect-coverflow";
 import styles from "../../styles/Slider.module.css";
 
 const events = [
@@ -37,15 +38,28 @@ export default function EventSlider() {
   return (
     <div className={styles["landing-sliderContainer"]}>
       <Swiper
-        modules={[Navigation, Pagination, Autoplay]}
+        modules={[Navigation, Pagination, Autoplay, Keyboard, A11y, EffectCoverflow]}
+        aria-label="Upcoming events carousel"
         loop
+        grabCursor
+        centeredSlides={false}
+        effect="coverflow"
+        coverflowEffect={{ rotate: 12, stretch: 0, depth: 120, modifier: 1, slideShadows: false }}
         navigation
         pagination={{ clickable: true }}
-        autoplay={{ delay: 3500, disableOnInteraction: false }}
+        keyboard={{ enabled: true, onlyInViewport: true }}
+        a11y={{
+          enabled: true,
+          prevSlideMessage: 'Previous slide',
+          nextSlideMessage: 'Next slide',
+          slideLabelMessage: 'Slide {{index}} of {{slidesLength}}'
+        }}
+        autoplay={{ delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }}
         breakpoints={{
-          0: { slidesPerView: 1, spaceBetween: 16 },
-          768: { slidesPerView: 2, spaceBetween: 24 },
-          1024: { slidesPerView: 3, spaceBetween: 32 },
+          0: { slidesPerView: 1, spaceBetween: 14 },
+          640: { slidesPerView: 1.2, spaceBetween: 18, centeredSlides: true },
+          768: { slidesPerView: 2, spaceBetween: 22, centeredSlides: false },
+          1024: { slidesPerView: 3, spaceBetween: 28 },
         }}
       >
         {events.map((event, idx) => (

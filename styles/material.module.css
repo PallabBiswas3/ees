@@ -26,6 +26,17 @@
   font-weight: 700;
   letter-spacing: 1px;
   text-align: center;
+  position: relative;
+}
+
+.material_heading::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, #7c4dff, #8e2de2);
+  border-radius: 2px;
 }
 
 .material_subheading {
@@ -40,7 +51,7 @@
 .cards_grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 30px;
+  gap: 24px;
   width: 100%;
   padding: 0 10px;
   margin-bottom: 2.5rem;

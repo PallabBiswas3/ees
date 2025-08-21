@@ -13,12 +13,12 @@ export default function Material() {
         <title>Study Material</title>
       </Head>
       <Navbar />
-      <main className={styles.content}>
+      <main className={styles.content} role="main">
         <h1 className={styles.material_heading}>Study Resources by Year</h1>
-        <h2 className={styles.material_subheading}>
-          Explore curated apps, books, and websites to excel in Electrical Engineering.
-        </h2>
-        <div className={styles.cards_grid}>
+        <p className={styles.material_subheading}>
+          Curated apps, books, and websites to help you excel in Electrical Engineering.
+        </p>
+        <div className={styles.cards_grid} aria-label="Study material list">
           {materials.map((item, index) => (
             <MaterialCard key={index} {...item} />
           ))}

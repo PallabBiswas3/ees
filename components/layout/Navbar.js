@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import styles from '../../styles/Navbar.module.css';
+import Link from 'next/link';
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -11,16 +12,18 @@ const Navbar = () => {
   return (
     <header className={styles.navigation}>
       <div className={styles.brand}>
-        <a href="/">
+        <Link href="/" aria-label="Go to home">
           {/* Replace with actual logo */}
           <div className={styles.logo}>EES IIT KGP</div>
-        </a>
+        </Link>
       </div>
 
       <div
         className={`${styles.navToggle} ${menuOpen ? styles.active : ''}`}
         onClick={toggleMenu}
         aria-label="Toggle navigation"
+        aria-expanded={menuOpen}
+        role="button"
       >
         <span></span>
         <span></span>
@@ -29,16 +32,16 @@ const Navbar = () => {
 
       <ul className={`${styles.navList} ${menuOpen ? styles.show : ''}`}>
         <li className={styles.navItem}>
-          <a href="/">Home</a>
+          <Link href="/">Home</Link>
         </li>
         <li className={styles.navItem}>
-          <a href="/material">Study Material</a>
+          <Link href="/material">Study Material</Link>
         </li>
         <li className={styles.navItem}>
-          <a href="/our-members">Members</a>
+          <Link href="/our-members">Members</Link>
         </li>
         <li className={styles.navItem}>
-          <a href="/Events/EventList">Events</a>
+          <Link href="/Events/EventList">Events</Link>
         </li>
       </ul>
     </header>

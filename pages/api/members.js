@@ -7,10 +7,8 @@ const handler = async (req, res) => {
   if (req.method === "GET") {
     try {
       const members = await Member.find();
-      if (!members.length) {
-        return res.status(404).json({ message: "No members found" });
-      }
-      return res.status(200).json(members);
+      // Return 200 with empty array for consistency
+      return res.status(200).json(Array.isArray(members) ? members : []);
     } catch (error) {
       console.error("Error fetching members:", error.message);
       return res.status(500).json({ message: "Server error", details: error.message });

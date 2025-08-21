@@ -4,7 +4,19 @@ import styles from '../../styles/Event.module.css';
 
 export default function EventCard({ event, onClick }) {
   return (
-    <div className={styles['event-card']} onClick={onClick}>
+    <div
+      className={styles['event-card']}
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      aria-label={`View details for ${event.eventName}`}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick?.();
+        }
+      }}
+    >
       <div className={styles['event-card-image-wrapper']}>
         <img
           src={event.posterImage}
@@ -25,7 +37,7 @@ export default function EventCard({ event, onClick }) {
           <span><Users size={16} /> {event.attendees} attendees</span>
         </div>
         <p className={styles['event-card-description']}>{event.details}</p>
-        <div className={styles['event-card-action']}>
+        <div className={styles['event-card-action']} aria-hidden="true">
           <span>View Details</span>
           <ArrowRight size={16} />
         </div>

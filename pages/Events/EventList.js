@@ -15,7 +15,7 @@ export default function EventList() {
           {eventData.map(event => (
             <Link
               key={event.id}
-              href={`/Events/EventPage?id=${event.id}`}
+              href={`/Events/${event.id}`}
               style={{ textDecoration: 'none' }}
             >
               <div>

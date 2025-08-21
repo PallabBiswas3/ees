@@ -8,6 +8,7 @@ import Head from "next/head.js";
 export default function Members() {
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     const loadMembers = async () => {
@@ -18,7 +19,21 @@ export default function Members() {
     loadMembers();
   }, []);
 
-  const categorizedMembers = categorizeMembers(members);
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredMembers = normalizedQuery
+    ? members.filter((m) => {
+        const name = m.name?.toLowerCase() || "";
+        const teamStr = Array.isArray(m.team) ? m.team.join(" ").toLowerCase() : (m.team || "").toLowerCase();
+        const position = (m.position || "").toLowerCase();
+        return (
+          name.includes(normalizedQuery) ||
+          teamStr.includes(normalizedQuery) ||
+          position.includes(normalizedQuery)
+        );
+      })
+    : members;
+
+  const categorizedMembers = categorizeMembers(filteredMembers);
 
   return (
     <>
@@ -28,6 +43,20 @@ export default function Members() {
       {/* Navbar is now outside the main content container */}
       <Navbar />
       <div className={style.memberpage}>
+        <header className={style.pageHeader}>
+          <h1 className={style.pageTitle}>Our Members</h1>
+          <p className={style.pageSubtitle}>Meet the team driving innovation and community at EES, IIT Kharagpur.</p>
+          <div className={style.toolbar}>
+            <input
+              type="search"
+              placeholder="Search by name, team, or position..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search members"
+              className={style.searchInput}
+            />
+          </div>
+        </header>
         {loading ? (
           <p className={style.loadingtext}>Loading Members...</p>
         ) : (
