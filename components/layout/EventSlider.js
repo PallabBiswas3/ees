@@ -42,9 +42,15 @@ export default function EventSlider() {
         aria-label="Upcoming events carousel"
         loop
         grabCursor
-        centeredSlides={false}
         effect="coverflow"
-        coverflowEffect={{ rotate: 12, stretch: 0, depth: 120, modifier: 1, slideShadows: false }}
+        coverflowEffect={{
+          rotate: 20,
+          stretch: 0,
+          depth: 150,
+          modifier: 1,
+          slideShadows: true,
+          scale: 0.85
+        }}
         navigation
         pagination={{ clickable: true }}
         keyboard={{ enabled: true, onlyInViewport: true }}
@@ -56,10 +62,45 @@ export default function EventSlider() {
         }}
         autoplay={{ delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }}
         breakpoints={{
-          0: { slidesPerView: 1, spaceBetween: 14 },
-          640: { slidesPerView: 1.2, spaceBetween: 18, centeredSlides: true },
-          768: { slidesPerView: 2, spaceBetween: 22, centeredSlides: false },
-          1024: { slidesPerView: 3, spaceBetween: 28 },
+          0: { 
+            slidesPerView: 1,
+            spaceBetween: 20,
+            centeredSlides: true,
+            coverflowEffect: {
+              rotate: 20,
+              stretch: 0,
+              depth: 150,
+              modifier: 1,
+              slideShadows: true,
+              scale: 0.85
+            }
+          },
+          768: { 
+            slidesPerView: 3,
+            spaceBetween: 20,
+            centeredSlides: true,
+            coverflowEffect: {
+              rotate: 20,
+              stretch: 0,
+              depth: 150,
+              modifier: 1,
+              slideShadows: true,
+              scale: 0.85
+            }
+          },
+          1024: { 
+            slidesPerView: 3,
+            spaceBetween: 30,
+            centeredSlides: true,
+            coverflowEffect: {
+              rotate: 20,
+              stretch: 0,
+              depth: 150,
+              modifier: 1,
+              slideShadows: true,
+              scale: 0.85
+            }
+          }
         }}
       >
         {events.map((event, idx) => (
